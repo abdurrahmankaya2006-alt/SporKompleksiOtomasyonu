@@ -58,11 +58,23 @@
     <Compile Include="anaSayfa.Designer.cs">
       <DependentUpon>anaSayfa.cs</DependentUpon>
     </Compile>
+    <Compile Include="GuncelleSil.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuncelleSil.Designer.cs">
+      <DependentUpon>GuncelleSil.cs</DependentUpon>
+    </Compile>
     <Compile Include="login.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="login.Designer.cs">
       <DependentUpon>login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Odeme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Odeme.Designer.cs">
+      <DependentUpon>Odeme.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -72,11 +84,23 @@
     <Compile Include="UyeEkle.Designer.cs">
       <DependentUpon>UyeEkle.cs</DependentUpon>
     </Compile>
+    <Compile Include="UyeleriGoruntule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UyeleriGoruntule.Designer.cs">
+      <DependentUpon>UyeleriGoruntule.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="anaSayfa.resx">
       <DependentUpon>anaSayfa.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="GuncelleSil.resx">
+      <DependentUpon>GuncelleSil.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="login.resx">
       <DependentUpon>login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Odeme.resx">
+      <DependentUpon>Odeme.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -89,6 +113,9 @@
     </Compile>
     <EmbeddedResource Include="UyeEkle.resx">
       <DependentUpon>UyeEkle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UyeleriGoruntule.resx">
+      <DependentUpon>UyeleriGoruntule.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
