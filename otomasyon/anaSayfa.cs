@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace otomasyon
 {
-    public partial class Form1 : Form
+    public partial class anaSayfa : Form
     {
-        public Form1()
+        public anaSayfa()
         {
             InitializeComponent();
         }
