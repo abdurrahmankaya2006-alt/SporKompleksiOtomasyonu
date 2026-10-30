@@ -30,19 +30,19 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
-            this.guna2TextBox2 = new Guna.UI2.WinForms.Guna2TextBox();
-            this.guna2TextBox3 = new Guna.UI2.WinForms.Guna2TextBox();
-            this.guna2TextBox4 = new Guna.UI2.WinForms.Guna2TextBox();
+            this.lblKapat = new System.Windows.Forms.Label();
+            this.txtAdSoyad = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtTelefon = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtAylikTutar = new Guna.UI2.WinForms.Guna2TextBox();
             this.guna2ComboBox1 = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.guna2ComboBox2 = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbZamanlama = new Guna.UI2.WinForms.Guna2ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
+            this.dtpDogumTarihi = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            this.label3 = new System.Windows.Forms.Label();
+            this.btnEkle = new Guna.UI2.WinForms.Guna2Button();
+            this.btnReset = new Guna.UI2.WinForms.Guna2Button();
+            this.btnGeri = new Guna.UI2.WinForms.Guna2Button();
             this.SuspendLayout();
             // 
             // label1
@@ -67,108 +67,86 @@
             this.label2.TabIndex = 3;
             this.label2.Text = "Yeni Üye Ekle";
             // 
-            // label3
+            // lblKapat
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label3.ForeColor = System.Drawing.Color.DarkOrange;
-            this.label3.Location = new System.Drawing.Point(851, 9);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(37, 37);
-            this.label3.TabIndex = 4;
-            this.label3.Text = "X";
+            this.lblKapat.AutoSize = true;
+            this.lblKapat.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblKapat.ForeColor = System.Drawing.Color.DarkOrange;
+            this.lblKapat.Location = new System.Drawing.Point(851, 9);
+            this.lblKapat.Name = "lblKapat";
+            this.lblKapat.Size = new System.Drawing.Size(37, 37);
+            this.lblKapat.TabIndex = 4;
+            this.lblKapat.Text = "X";
+            this.lblKapat.Click += new System.EventHandler(this.lblKapat_Click);
             // 
-            // guna2TextBox1
+            // txtAdSoyad
             // 
-            this.guna2TextBox1.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox1.BorderRadius = 8;
-            this.guna2TextBox1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox1.DefaultText = "";
-            this.guna2TextBox1.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox1.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox1.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox1.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox1.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox1.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox1.Location = new System.Drawing.Point(69, 152);
-            this.guna2TextBox1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox1.Name = "guna2TextBox1";
-            this.guna2TextBox1.PlaceholderText = "Üye Adı Soyadı";
-            this.guna2TextBox1.SelectedText = "";
-            this.guna2TextBox1.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox1.TabIndex = 5;
+            this.txtAdSoyad.BorderColor = System.Drawing.Color.DarkOrange;
+            this.txtAdSoyad.BorderRadius = 8;
+            this.txtAdSoyad.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtAdSoyad.DefaultText = "";
+            this.txtAdSoyad.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtAdSoyad.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtAdSoyad.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtAdSoyad.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtAdSoyad.FillColor = System.Drawing.Color.DimGray;
+            this.txtAdSoyad.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtAdSoyad.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAdSoyad.ForeColor = System.Drawing.Color.White;
+            this.txtAdSoyad.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtAdSoyad.Location = new System.Drawing.Point(69, 152);
+            this.txtAdSoyad.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtAdSoyad.Name = "txtAdSoyad";
+            this.txtAdSoyad.PlaceholderText = "Üye Adı Soyadı";
+            this.txtAdSoyad.SelectedText = "";
+            this.txtAdSoyad.Size = new System.Drawing.Size(176, 48);
+            this.txtAdSoyad.TabIndex = 5;
             // 
-            // guna2TextBox2
+            // txtTelefon
             // 
-            this.guna2TextBox2.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox2.BorderRadius = 8;
-            this.guna2TextBox2.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox2.DefaultText = "";
-            this.guna2TextBox2.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox2.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox2.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox2.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox2.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox2.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox2.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox2.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox2.Location = new System.Drawing.Point(359, 152);
-            this.guna2TextBox2.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox2.Name = "guna2TextBox2";
-            this.guna2TextBox2.PlaceholderText = "Telefon Numarası";
-            this.guna2TextBox2.SelectedText = "";
-            this.guna2TextBox2.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox2.TabIndex = 6;
+            this.txtTelefon.BorderColor = System.Drawing.Color.DarkOrange;
+            this.txtTelefon.BorderRadius = 8;
+            this.txtTelefon.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtTelefon.DefaultText = "";
+            this.txtTelefon.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtTelefon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtTelefon.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtTelefon.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtTelefon.FillColor = System.Drawing.Color.DimGray;
+            this.txtTelefon.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtTelefon.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTelefon.ForeColor = System.Drawing.Color.White;
+            this.txtTelefon.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtTelefon.Location = new System.Drawing.Point(359, 152);
+            this.txtTelefon.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtTelefon.Name = "txtTelefon";
+            this.txtTelefon.PlaceholderText = "Telefon Numarası";
+            this.txtTelefon.SelectedText = "";
+            this.txtTelefon.Size = new System.Drawing.Size(176, 48);
+            this.txtTelefon.TabIndex = 6;
             // 
-            // guna2TextBox3
+            // txtAylikTutar
             // 
-            this.guna2TextBox3.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox3.BorderRadius = 8;
-            this.guna2TextBox3.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox3.DefaultText = "";
-            this.guna2TextBox3.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox3.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox3.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox3.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox3.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox3.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox3.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox3.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox3.Location = new System.Drawing.Point(634, 152);
-            this.guna2TextBox3.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox3.Name = "guna2TextBox3";
-            this.guna2TextBox3.PlaceholderText = "Yaş";
-            this.guna2TextBox3.SelectedText = "";
-            this.guna2TextBox3.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox3.TabIndex = 7;
-            // 
-            // guna2TextBox4
-            // 
-            this.guna2TextBox4.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox4.BorderRadius = 8;
-            this.guna2TextBox4.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox4.DefaultText = "";
-            this.guna2TextBox4.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox4.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox4.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox4.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox4.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox4.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox4.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox4.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox4.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox4.Location = new System.Drawing.Point(634, 255);
-            this.guna2TextBox4.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox4.Name = "guna2TextBox4";
-            this.guna2TextBox4.PlaceholderText = "Aylık Tutar";
-            this.guna2TextBox4.SelectedText = "";
-            this.guna2TextBox4.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox4.TabIndex = 8;
+            this.txtAylikTutar.BorderColor = System.Drawing.Color.DarkOrange;
+            this.txtAylikTutar.BorderRadius = 8;
+            this.txtAylikTutar.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtAylikTutar.DefaultText = "";
+            this.txtAylikTutar.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtAylikTutar.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtAylikTutar.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtAylikTutar.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtAylikTutar.FillColor = System.Drawing.Color.DimGray;
+            this.txtAylikTutar.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtAylikTutar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAylikTutar.ForeColor = System.Drawing.Color.White;
+            this.txtAylikTutar.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtAylikTutar.Location = new System.Drawing.Point(639, 152);
+            this.txtAylikTutar.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtAylikTutar.Name = "txtAylikTutar";
+            this.txtAylikTutar.PlaceholderText = "Aylık Tutar";
+            this.txtAylikTutar.SelectedText = "";
+            this.txtAylikTutar.Size = new System.Drawing.Size(176, 48);
+            this.txtAylikTutar.TabIndex = 8;
             // 
             // guna2ComboBox1
             // 
@@ -180,7 +158,7 @@
             this.guna2ComboBox1.FillColor = System.Drawing.Color.DimGray;
             this.guna2ComboBox1.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.guna2ComboBox1.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2ComboBox1.Font = new System.Drawing.Font("Century Gothic", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.guna2ComboBox1.Font = new System.Drawing.Font("Century Gothic", 7.8F);
             this.guna2ComboBox1.ForeColor = System.Drawing.Color.White;
             this.guna2ComboBox1.ItemHeight = 30;
             this.guna2ComboBox1.Items.AddRange(new object[] {
@@ -191,20 +169,20 @@
             this.guna2ComboBox1.Size = new System.Drawing.Size(176, 36);
             this.guna2ComboBox1.TabIndex = 9;
             // 
-            // guna2ComboBox2
+            // cmbZamanlama
             // 
-            this.guna2ComboBox2.BackColor = System.Drawing.Color.Transparent;
-            this.guna2ComboBox2.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2ComboBox2.BorderRadius = 8;
-            this.guna2ComboBox2.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.guna2ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.guna2ComboBox2.FillColor = System.Drawing.Color.DimGray;
-            this.guna2ComboBox2.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2ComboBox2.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2ComboBox2.Font = new System.Drawing.Font("Century Gothic", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.guna2ComboBox2.ForeColor = System.Drawing.Color.White;
-            this.guna2ComboBox2.ItemHeight = 30;
-            this.guna2ComboBox2.Items.AddRange(new object[] {
+            this.cmbZamanlama.BackColor = System.Drawing.Color.Transparent;
+            this.cmbZamanlama.BorderColor = System.Drawing.Color.DarkOrange;
+            this.cmbZamanlama.BorderRadius = 8;
+            this.cmbZamanlama.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbZamanlama.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbZamanlama.FillColor = System.Drawing.Color.DimGray;
+            this.cmbZamanlama.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbZamanlama.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbZamanlama.Font = new System.Drawing.Font("Century Gothic", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.cmbZamanlama.ForeColor = System.Drawing.Color.White;
+            this.cmbZamanlama.ItemHeight = 30;
+            this.cmbZamanlama.Items.AddRange(new object[] {
             "Sabah (06:00-12:00)",
             "",
             "Öğle (12:00-17:00)",
@@ -212,10 +190,10 @@
             "Akşam (17:00-23:00)",
             "",
             "Serbest (Tüm gün)"});
-            this.guna2ComboBox2.Location = new System.Drawing.Point(359, 267);
-            this.guna2ComboBox2.Name = "guna2ComboBox2";
-            this.guna2ComboBox2.Size = new System.Drawing.Size(176, 36);
-            this.guna2ComboBox2.TabIndex = 10;
+            this.cmbZamanlama.Location = new System.Drawing.Point(359, 267);
+            this.cmbZamanlama.Name = "cmbZamanlama";
+            this.cmbZamanlama.Size = new System.Drawing.Size(186, 36);
+            this.cmbZamanlama.TabIndex = 10;
             // 
             // label4
             // 
@@ -239,61 +217,91 @@
             this.label5.TabIndex = 12;
             this.label5.Text = "Zamanlama";
             // 
-            // button1
+            // dtpDogumTarihi
             // 
-            this.button1.BackColor = System.Drawing.Color.DarkOrange;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(211, 381);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(126, 60);
-            this.button1.TabIndex = 13;
-            this.button1.Text = "Ekle";
-            this.button1.UseVisualStyleBackColor = false;
+            this.dtpDogumTarihi.BorderColor = System.Drawing.Color.DarkOrange;
+            this.dtpDogumTarihi.BorderRadius = 8;
+            this.dtpDogumTarihi.Checked = true;
+            this.dtpDogumTarihi.FillColor = System.Drawing.Color.DimGray;
+            this.dtpDogumTarihi.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.dtpDogumTarihi.ForeColor = System.Drawing.Color.White;
+            this.dtpDogumTarihi.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDogumTarihi.Location = new System.Drawing.Point(639, 267);
+            this.dtpDogumTarihi.MaxDate = new System.DateTime(9998, 12, 31, 0, 0, 0, 0);
+            this.dtpDogumTarihi.MinDate = new System.DateTime(1753, 1, 1, 0, 0, 0, 0);
+            this.dtpDogumTarihi.Name = "dtpDogumTarihi";
+            this.dtpDogumTarihi.Size = new System.Drawing.Size(176, 36);
+            this.dtpDogumTarihi.TabIndex = 17;
+            this.dtpDogumTarihi.Value = new System.DateTime(2026, 10, 30, 15, 16, 1, 854);
+            this.dtpDogumTarihi.ValueChanged += new System.EventHandler(this.dtpDogumTarihi_ValueChanged);
             // 
-            // button2
+            // label3
             // 
-            this.button2.BackColor = System.Drawing.Color.DarkOrange;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(359, 381);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(126, 60);
-            this.button2.TabIndex = 14;
-            this.button2.Text = "Reset";
-            this.button2.UseVisualStyleBackColor = false;
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.Location = new System.Drawing.Point(644, 227);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(134, 23);
+            this.label3.TabIndex = 18;
+            this.label3.Text = "Doğum Tarihi";
             // 
-            // button3
+            // btnEkle
             // 
-            this.button3.BackColor = System.Drawing.Color.DarkOrange;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(512, 381);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(126, 60);
-            this.button3.TabIndex = 15;
-            this.button3.Text = "Geri";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnEkle.BorderRadius = 8;
+            this.btnEkle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEkle.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnEkle.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnEkle.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnEkle.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnEkle.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnEkle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnEkle.ForeColor = System.Drawing.Color.White;
+            this.btnEkle.HoverState.FillColor = System.Drawing.Color.Chocolate;
+            this.btnEkle.Location = new System.Drawing.Point(324, 357);
+            this.btnEkle.Name = "btnEkle";
+            this.btnEkle.Size = new System.Drawing.Size(120, 60);
+            this.btnEkle.TabIndex = 19;
+            this.btnEkle.Text = "Ekle";
+            this.btnEkle.Click += new System.EventHandler(this.btnEkle_Click);
             // 
-            // button4
+            // btnReset
             // 
-            this.button4.BackColor = System.Drawing.Color.DarkOrange;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(319, 472);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(216, 50);
-            this.button4.TabIndex = 16;
-            this.button4.Text = "Geri Dön";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btnReset.BorderRadius = 8;
+            this.btnReset.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReset.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnReset.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnReset.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnReset.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnReset.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnReset.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnReset.ForeColor = System.Drawing.Color.White;
+            this.btnReset.HoverState.FillColor = System.Drawing.Color.Chocolate;
+            this.btnReset.Location = new System.Drawing.Point(450, 357);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(120, 60);
+            this.btnReset.TabIndex = 20;
+            this.btnReset.Text = "Temizle";
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // btnGeri
+            // 
+            this.btnGeri.BorderRadius = 8;
+            this.btnGeri.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGeri.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnGeri.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnGeri.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnGeri.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnGeri.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnGeri.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnGeri.ForeColor = System.Drawing.Color.White;
+            this.btnGeri.HoverState.FillColor = System.Drawing.Color.Chocolate;
+            this.btnGeri.Location = new System.Drawing.Point(359, 423);
+            this.btnGeri.Name = "btnGeri";
+            this.btnGeri.Size = new System.Drawing.Size(176, 60);
+            this.btnGeri.TabIndex = 21;
+            this.btnGeri.Text = "Geri Dön";
+            this.btnGeri.Click += new System.EventHandler(this.btnGeri_Click);
             // 
             // UyeEkle
             // 
@@ -301,19 +309,19 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(891, 555);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnGeri);
+            this.Controls.Add(this.btnReset);
+            this.Controls.Add(this.btnEkle);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.dtpDogumTarihi);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.guna2ComboBox2);
+            this.Controls.Add(this.cmbZamanlama);
             this.Controls.Add(this.guna2ComboBox1);
-            this.Controls.Add(this.guna2TextBox4);
-            this.Controls.Add(this.guna2TextBox3);
-            this.Controls.Add(this.guna2TextBox2);
-            this.Controls.Add(this.guna2TextBox1);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.txtAylikTutar);
+            this.Controls.Add(this.txtTelefon);
+            this.Controls.Add(this.txtAdSoyad);
+            this.Controls.Add(this.lblKapat);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -329,18 +337,18 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox2;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox3;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox4;
+        private System.Windows.Forms.Label lblKapat;
+        private Guna.UI2.WinForms.Guna2TextBox txtAdSoyad;
+        private Guna.UI2.WinForms.Guna2TextBox txtTelefon;
+        private Guna.UI2.WinForms.Guna2TextBox txtAylikTutar;
         private Guna.UI2.WinForms.Guna2ComboBox guna2ComboBox1;
-        private Guna.UI2.WinForms.Guna2ComboBox guna2ComboBox2;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbZamanlama;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpDogumTarihi;
+        private System.Windows.Forms.Label label3;
+        private Guna.UI2.WinForms.Guna2Button btnEkle;
+        private Guna.UI2.WinForms.Guna2Button btnReset;
+        private Guna.UI2.WinForms.Guna2Button btnGeri;
     }
 }

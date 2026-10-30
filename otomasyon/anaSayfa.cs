@@ -16,5 +16,42 @@ namespace otomasyon
         {
             InitializeComponent();
         }
+
+        private void btnUyeEkle_Click(object sender, EventArgs e)
+        {
+            using (var form = new UyeEkle())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void btnGuncelleSil_Click(object sender, EventArgs e)
+        {
+            using (var form = new GuncelleSil())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void btnUyeListesi_Click(object sender, EventArgs e)
+        {
+            using (var form = new UyeleriGoruntule())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void btnOdeme_Click(object sender, EventArgs e)
+        {
+            using (var form = new Odeme())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void lblKapat_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

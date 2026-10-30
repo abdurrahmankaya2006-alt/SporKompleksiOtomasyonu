@@ -30,12 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(anaSayfa));
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnUyeEkle = new Guna.UI2.WinForms.Guna2Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.guna2Button2 = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Button3 = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Button4 = new Guna.UI2.WinForms.Guna2Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.btnOdeme = new Guna.UI2.WinForms.Guna2Button();
+            this.btnGuncelleSil = new Guna.UI2.WinForms.Guna2Button();
+            this.btnUyeListesi = new Guna.UI2.WinForms.Guna2Button();
+            this.lblKapat = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
@@ -52,115 +53,138 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // guna2Button1
+            // btnUyeEkle
             // 
-            this.guna2Button1.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button1.BorderRadius = 10;
-            this.guna2Button1.BorderThickness = 2;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button1.ForeColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button1.HoverState.FillColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button1.HoverState.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.Location = new System.Drawing.Point(303, 11);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.Size = new System.Drawing.Size(132, 44);
-            this.guna2Button1.TabIndex = 1;
-            this.guna2Button1.Text = "Üye Ekle";
+            this.btnUyeEkle.BorderColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeEkle.BorderRadius = 10;
+            this.btnUyeEkle.BorderThickness = 2;
+            this.btnUyeEkle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUyeEkle.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeEkle.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeEkle.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnUyeEkle.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUyeEkle.FillColor = System.Drawing.Color.Transparent;
+            this.btnUyeEkle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUyeEkle.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeEkle.HoverState.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeEkle.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnUyeEkle.Location = new System.Drawing.Point(231, 11);
+            this.btnUyeEkle.Name = "btnUyeEkle";
+            this.btnUyeEkle.Size = new System.Drawing.Size(132, 44);
+            this.btnUyeEkle.TabIndex = 1;
+            this.btnUyeEkle.Text = "Üye Ekle";
+            this.btnUyeEkle.Click += new System.EventHandler(this.btnUyeEkle_Click);
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.panel1.Controls.Add(this.btnUyeListesi);
             this.panel1.Controls.Add(this.pictureBox2);
-            this.panel1.Controls.Add(this.guna2Button4);
-            this.panel1.Controls.Add(this.guna2Button3);
-            this.panel1.Controls.Add(this.guna2Button1);
-            this.panel1.Controls.Add(this.guna2Button2);
+            this.panel1.Controls.Add(this.btnOdeme);
+            this.panel1.Controls.Add(this.btnUyeEkle);
+            this.panel1.Controls.Add(this.btnGuncelleSil);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 528);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(915, 58);
             this.panel1.TabIndex = 2;
             // 
-            // guna2Button2
-            // 
-            this.guna2Button2.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button2.BorderRadius = 10;
-            this.guna2Button2.BorderThickness = 2;
-            this.guna2Button2.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button2.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button2.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button2.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button2.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button2.ForeColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button2.HoverState.FillColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button2.HoverState.ForeColor = System.Drawing.Color.White;
-            this.guna2Button2.Location = new System.Drawing.Point(460, 11);
-            this.guna2Button2.Name = "guna2Button2";
-            this.guna2Button2.Size = new System.Drawing.Size(132, 44);
-            this.guna2Button2.TabIndex = 3;
-            this.guna2Button2.Text = "Güncelle";
-            // 
-            // guna2Button3
-            // 
-            this.guna2Button3.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button3.BorderRadius = 10;
-            this.guna2Button3.BorderThickness = 2;
-            this.guna2Button3.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button3.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button3.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button3.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button3.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button3.ForeColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button3.HoverState.FillColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button3.HoverState.ForeColor = System.Drawing.Color.White;
-            this.guna2Button3.Location = new System.Drawing.Point(615, 11);
-            this.guna2Button3.Name = "guna2Button3";
-            this.guna2Button3.Size = new System.Drawing.Size(132, 44);
-            this.guna2Button3.TabIndex = 4;
-            this.guna2Button3.Text = "Sil";
-            // 
-            // guna2Button4
-            // 
-            this.guna2Button4.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button4.BorderRadius = 10;
-            this.guna2Button4.BorderThickness = 2;
-            this.guna2Button4.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button4.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button4.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button4.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button4.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button4.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button4.ForeColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button4.HoverState.FillColor = System.Drawing.Color.DarkOrange;
-            this.guna2Button4.HoverState.ForeColor = System.Drawing.Color.White;
-            this.guna2Button4.Location = new System.Drawing.Point(771, 11);
-            this.guna2Button4.Name = "guna2Button4";
-            this.guna2Button4.Size = new System.Drawing.Size(132, 44);
-            this.guna2Button4.TabIndex = 5;
-            this.guna2Button4.Text = "Ödeme";
-            // 
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(83, 11);
+            this.pictureBox2.Location = new System.Drawing.Point(12, 8);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(181, 47);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 3;
             this.pictureBox2.TabStop = false;
             // 
+            // btnOdeme
+            // 
+            this.btnOdeme.BorderColor = System.Drawing.Color.DarkOrange;
+            this.btnOdeme.BorderRadius = 10;
+            this.btnOdeme.BorderThickness = 2;
+            this.btnOdeme.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOdeme.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnOdeme.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnOdeme.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnOdeme.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnOdeme.FillColor = System.Drawing.Color.Transparent;
+            this.btnOdeme.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOdeme.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnOdeme.HoverState.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnOdeme.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnOdeme.Location = new System.Drawing.Point(738, 11);
+            this.btnOdeme.Name = "btnOdeme";
+            this.btnOdeme.Size = new System.Drawing.Size(132, 44);
+            this.btnOdeme.TabIndex = 5;
+            this.btnOdeme.Text = "Ödeme";
+            this.btnOdeme.Click += new System.EventHandler(this.btnOdeme_Click);
+            // 
+            // btnGuncelleSil
+            // 
+            this.btnGuncelleSil.BorderColor = System.Drawing.Color.DarkOrange;
+            this.btnGuncelleSil.BorderRadius = 10;
+            this.btnGuncelleSil.BorderThickness = 2;
+            this.btnGuncelleSil.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGuncelleSil.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnGuncelleSil.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnGuncelleSil.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnGuncelleSil.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnGuncelleSil.FillColor = System.Drawing.Color.Transparent;
+            this.btnGuncelleSil.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnGuncelleSil.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnGuncelleSil.HoverState.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnGuncelleSil.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnGuncelleSil.Location = new System.Drawing.Point(399, 11);
+            this.btnGuncelleSil.Name = "btnGuncelleSil";
+            this.btnGuncelleSil.Size = new System.Drawing.Size(132, 44);
+            this.btnGuncelleSil.TabIndex = 3;
+            this.btnGuncelleSil.Text = "Güncelle/Sil";
+            this.btnGuncelleSil.Click += new System.EventHandler(this.btnGuncelleSil_Click);
+            // 
+            // btnUyeListesi
+            // 
+            this.btnUyeListesi.BorderColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.BorderRadius = 10;
+            this.btnUyeListesi.BorderThickness = 2;
+            this.btnUyeListesi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUyeListesi.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeListesi.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeListesi.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnUyeListesi.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUyeListesi.FillColor = System.Drawing.Color.Transparent;
+            this.btnUyeListesi.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUyeListesi.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.HoverState.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnUyeListesi.Location = new System.Drawing.Point(568, 11);
+            this.btnUyeListesi.Name = "btnUyeListesi";
+            this.btnUyeListesi.Size = new System.Drawing.Size(132, 44);
+            this.btnUyeListesi.TabIndex = 6;
+            this.btnUyeListesi.Text = "Üye Listesi";
+            this.btnUyeListesi.Click += new System.EventHandler(this.btnUyeListesi_Click);
+            // 
+            // lblKapat
+            // 
+            this.lblKapat.AutoSize = true;
+            this.lblKapat.BackColor = System.Drawing.Color.Black;
+            this.lblKapat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblKapat.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblKapat.ForeColor = System.Drawing.Color.DarkOrange;
+            this.lblKapat.Location = new System.Drawing.Point(878, 0);
+            this.lblKapat.Name = "lblKapat";
+            this.lblKapat.Size = new System.Drawing.Size(37, 37);
+            this.lblKapat.TabIndex = 20;
+            this.lblKapat.Text = "X";
+            this.lblKapat.Click += new System.EventHandler(this.lblKapat_Click);
+            // 
             // anaSayfa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(915, 586);
+            this.Controls.Add(this.lblKapat);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -171,17 +195,19 @@
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
 
         private System.Windows.Forms.PictureBox pictureBox1;
-        private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Button btnUyeEkle;
         private System.Windows.Forms.Panel panel1;
-        private Guna.UI2.WinForms.Guna2Button guna2Button4;
-        private Guna.UI2.WinForms.Guna2Button guna2Button3;
-        private Guna.UI2.WinForms.Guna2Button guna2Button2;
+        private Guna.UI2.WinForms.Guna2Button btnOdeme;
+        private Guna.UI2.WinForms.Guna2Button btnGuncelleSil;
         private System.Windows.Forms.PictureBox pictureBox2;
+        private Guna.UI2.WinForms.Guna2Button btnUyeListesi;
+        private System.Windows.Forms.Label lblKapat;
     }
 }

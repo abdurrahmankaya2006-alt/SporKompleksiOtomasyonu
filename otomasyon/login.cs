@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SQLite;
 
 namespace otomasyon
 {
@@ -15,6 +16,44 @@ namespace otomasyon
         public login()
         {
             InitializeComponent();
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string kadi = txtKullaniciAdi.Text.Trim();
+            string sifre = txtSifre.Text;
+
+            if (kadi == "" || sifre == "")
+            {
+                MessageBox.Show("Kullanıcı adı ve şifre girin.");
+                return;
+            }
+
+            var sonuc = Veritabani.Sorgula(
+                "SELECT Rol FROM Kullanicilar WHERE KullaniciAdi = @k AND SifreHash = @s",
+                new SQLiteParameter("@k", kadi),
+                new SQLiteParameter("@s", Veritabani.Hashle(sifre)));
+
+            if (sonuc.Rows.Count == 0)
+            {
+                MessageBox.Show("Kullanıcı adı veya şifre hatalı.");
+                return;
+            }
+
+            anaSayfa ana = new anaSayfa();
+            ana.FormClosed += (s, a) => Application.Exit();
+            ana.Show();
+            this.Hide();
+        }
+
+        private void lblKapat_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void chkGoster_CheckedChanged(object sender, EventArgs e)
+        {
+            txtSifre.UseSystemPasswordChar = !chkGoster.Checked;
         }
     }
 }
