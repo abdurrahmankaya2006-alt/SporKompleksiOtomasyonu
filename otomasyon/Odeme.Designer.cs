@@ -30,19 +30,20 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Odeme));
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblKapat = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.guna2TextBox2 = new Guna.UI2.WinForms.Guna2TextBox();
-            this.guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.txtTutar = new Guna.UI2.WinForms.Guna2TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.btnOdeme = new System.Windows.Forms.Button();
+            this.btnGeri = new System.Windows.Forms.Button();
+            this.dgvOdemeler = new System.Windows.Forms.DataGridView();
+            this.dtpTarih = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            this.cmbUye = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.lblToplam = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOdemeler)).BeginInit();
             this.SuspendLayout();
             // 
             // pictureBox2
@@ -55,23 +56,25 @@
             this.pictureBox2.TabIndex = 42;
             this.pictureBox2.TabStop = false;
             // 
-            // label3
+            // lblKapat
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label3.ForeColor = System.Drawing.Color.DarkOrange;
-            this.label3.Location = new System.Drawing.Point(840, 8);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(37, 37);
-            this.label3.TabIndex = 41;
-            this.label3.Text = "X";
+            this.lblKapat.AutoSize = true;
+            this.lblKapat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblKapat.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblKapat.ForeColor = System.Drawing.Color.DarkOrange;
+            this.lblKapat.Location = new System.Drawing.Point(840, 8);
+            this.lblKapat.Name = "lblKapat";
+            this.lblKapat.Size = new System.Drawing.Size(37, 37);
+            this.lblKapat.TabIndex = 41;
+            this.lblKapat.Text = "X";
+            this.lblKapat.Click += new System.EventHandler(this.lblKapat_Click);
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(494, 81);
+            this.label2.Location = new System.Drawing.Point(401, 83);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(164, 37);
             this.label2.TabIndex = 40;
@@ -88,124 +91,147 @@
             this.label1.TabIndex = 39;
             this.label1.Text = "TORA GYM";
             // 
-            // guna2TextBox2
+            // txtTutar
             // 
-            this.guna2TextBox2.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox2.BorderRadius = 8;
-            this.guna2TextBox2.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox2.DefaultText = "";
-            this.guna2TextBox2.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox2.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox2.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox2.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox2.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox2.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox2.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox2.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox2.Location = new System.Drawing.Point(12, 308);
-            this.guna2TextBox2.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox2.Name = "guna2TextBox2";
-            this.guna2TextBox2.PlaceholderText = "Tutar";
-            this.guna2TextBox2.SelectedText = "";
-            this.guna2TextBox2.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox2.TabIndex = 44;
-            // 
-            // guna2TextBox1
-            // 
-            this.guna2TextBox1.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2TextBox1.BorderRadius = 8;
-            this.guna2TextBox1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.guna2TextBox1.DefaultText = "";
-            this.guna2TextBox1.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.guna2TextBox1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.guna2TextBox1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox1.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.guna2TextBox1.FillColor = System.Drawing.Color.DimGray;
-            this.guna2TextBox1.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2TextBox1.ForeColor = System.Drawing.Color.White;
-            this.guna2TextBox1.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2TextBox1.Location = new System.Drawing.Point(12, 236);
-            this.guna2TextBox1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.guna2TextBox1.Name = "guna2TextBox1";
-            this.guna2TextBox1.PlaceholderText = "Üye Adı Soyadı";
-            this.guna2TextBox1.SelectedText = "";
-            this.guna2TextBox1.Size = new System.Drawing.Size(176, 48);
-            this.guna2TextBox1.TabIndex = 43;
-            // 
-            // dateTimePicker1
-            // 
-            this.dateTimePicker1.CalendarFont = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.dateTimePicker1.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dateTimePicker1.Location = new System.Drawing.Point(12, 179);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(176, 36);
-            this.dateTimePicker1.TabIndex = 45;
+            this.txtTutar.BorderColor = System.Drawing.Color.DarkOrange;
+            this.txtTutar.BorderRadius = 8;
+            this.txtTutar.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtTutar.DefaultText = "";
+            this.txtTutar.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtTutar.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtTutar.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtTutar.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtTutar.FillColor = System.Drawing.Color.DimGray;
+            this.txtTutar.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtTutar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTutar.ForeColor = System.Drawing.Color.White;
+            this.txtTutar.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtTutar.Location = new System.Drawing.Point(17, 313);
+            this.txtTutar.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtTutar.Name = "txtTutar";
+            this.txtTutar.PlaceholderText = "Tutar (₺)";
+            this.txtTutar.SelectedText = "";
+            this.txtTutar.Size = new System.Drawing.Size(176, 48);
+            this.txtTutar.TabIndex = 44;
+            this.txtTutar.TextChanged += new System.EventHandler(this.txtTutar_TextChanged);
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label4.ForeColor = System.Drawing.Color.White;
-            this.label4.Location = new System.Drawing.Point(12, 149);
+            this.label4.Location = new System.Drawing.Point(12, 137);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(166, 27);
             this.label4.TabIndex = 46;
             this.label4.Text = "Ödeme Tarihi";
             // 
-            // button4
+            // btnOdeme
             // 
-            this.button4.BackColor = System.Drawing.Color.DarkOrange;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(17, 382);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(125, 50);
-            this.button4.TabIndex = 47;
-            this.button4.Text = "Ödeme";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btnOdeme.BackColor = System.Drawing.Color.DarkOrange;
+            this.btnOdeme.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOdeme.FlatAppearance.BorderSize = 0;
+            this.btnOdeme.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOdeme.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnOdeme.ForeColor = System.Drawing.Color.White;
+            this.btnOdeme.Location = new System.Drawing.Point(17, 380);
+            this.btnOdeme.Name = "btnOdeme";
+            this.btnOdeme.Size = new System.Drawing.Size(143, 50);
+            this.btnOdeme.TabIndex = 47;
+            this.btnOdeme.Text = "Ödeme Al";
+            this.btnOdeme.UseVisualStyleBackColor = false;
+            this.btnOdeme.Click += new System.EventHandler(this.btnOdeme_Click);
             // 
-            // button1
+            // btnGeri
             // 
-            this.button1.BackColor = System.Drawing.Color.DarkOrange;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(148, 382);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(125, 50);
-            this.button1.TabIndex = 48;
-            this.button1.Text = "Reset";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btnGeri.BackColor = System.Drawing.Color.DarkOrange;
+            this.btnGeri.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGeri.FlatAppearance.BorderSize = 0;
+            this.btnGeri.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGeri.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnGeri.ForeColor = System.Drawing.Color.White;
+            this.btnGeri.Location = new System.Drawing.Point(17, 436);
+            this.btnGeri.Name = "btnGeri";
+            this.btnGeri.Size = new System.Drawing.Size(143, 50);
+            this.btnGeri.TabIndex = 49;
+            this.btnGeri.Text = "Geri";
+            this.btnGeri.UseVisualStyleBackColor = false;
+            this.btnGeri.Click += new System.EventHandler(this.btnGeri_Click);
             // 
-            // button2
+            // dgvOdemeler
             // 
-            this.button2.BackColor = System.Drawing.Color.DarkOrange;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(55, 438);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(161, 50);
-            this.button2.TabIndex = 49;
-            this.button2.Text = "Geri";
-            this.button2.UseVisualStyleBackColor = false;
+            this.dgvOdemeler.AllowUserToAddRows = false;
+            this.dgvOdemeler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvOdemeler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvOdemeler.Location = new System.Drawing.Point(279, 133);
+            this.dgvOdemeler.MultiSelect = false;
+            this.dgvOdemeler.Name = "dgvOdemeler";
+            this.dgvOdemeler.ReadOnly = true;
+            this.dgvOdemeler.RowHeadersWidth = 51;
+            this.dgvOdemeler.RowTemplate.Height = 24;
+            this.dgvOdemeler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvOdemeler.Size = new System.Drawing.Size(606, 416);
+            this.dgvOdemeler.TabIndex = 50;
             // 
-            // dataGridView1
+            // dtpTarih
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(279, 133);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(606, 416);
-            this.dataGridView1.TabIndex = 50;
+            this.dtpTarih.BorderColor = System.Drawing.Color.DarkOrange;
+            this.dtpTarih.BorderRadius = 8;
+            this.dtpTarih.Checked = true;
+            this.dtpTarih.FillColor = System.Drawing.Color.DimGray;
+            this.dtpTarih.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.dtpTarih.ForeColor = System.Drawing.Color.White;
+            this.dtpTarih.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpTarih.Location = new System.Drawing.Point(17, 167);
+            this.dtpTarih.MaxDate = new System.DateTime(9998, 12, 31, 0, 0, 0, 0);
+            this.dtpTarih.MinDate = new System.DateTime(1753, 1, 1, 0, 0, 0, 0);
+            this.dtpTarih.Name = "dtpTarih";
+            this.dtpTarih.Size = new System.Drawing.Size(166, 37);
+            this.dtpTarih.TabIndex = 51;
+            this.dtpTarih.Value = new System.DateTime(2026, 10, 31, 0, 45, 26, 979);
+            this.dtpTarih.ValueChanged += new System.EventHandler(this.dtpTarih_ValueChanged);
+            // 
+            // cmbUye
+            // 
+            this.cmbUye.BackColor = System.Drawing.Color.Transparent;
+            this.cmbUye.BorderColor = System.Drawing.Color.DarkOrange;
+            this.cmbUye.BorderRadius = 8;
+            this.cmbUye.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbUye.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbUye.FillColor = System.Drawing.Color.DimGray;
+            this.cmbUye.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbUye.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbUye.Font = new System.Drawing.Font("Century Gothic", 7.8F);
+            this.cmbUye.ForeColor = System.Drawing.Color.White;
+            this.cmbUye.ItemHeight = 30;
+            this.cmbUye.Location = new System.Drawing.Point(17, 255);
+            this.cmbUye.Name = "cmbUye";
+            this.cmbUye.Size = new System.Drawing.Size(176, 36);
+            this.cmbUye.TabIndex = 52;
+            this.cmbUye.SelectedIndexChanged += new System.EventHandler(this.cmbUye_SelectedIndexChanged);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.Location = new System.Drawing.Point(52, 225);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(56, 27);
+            this.label5.TabIndex = 53;
+            this.label5.Text = "Üye";
+            // 
+            // lblToplam
+            // 
+            this.lblToplam.AutoSize = true;
+            this.lblToplam.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblToplam.ForeColor = System.Drawing.Color.White;
+            this.lblToplam.Location = new System.Drawing.Point(647, 91);
+            this.lblToplam.Name = "lblToplam";
+            this.lblToplam.Size = new System.Drawing.Size(140, 27);
+            this.lblToplam.TabIndex = 54;
+            this.lblToplam.Text = "Toplam: 0 ₺";
+            this.lblToplam.Click += new System.EventHandler(this.lblToplam_Click);
             // 
             // Odeme
             // 
@@ -213,16 +239,17 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(891, 555);
-            this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.button4);
+            this.Controls.Add(this.lblToplam);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.cmbUye);
+            this.Controls.Add(this.dtpTarih);
+            this.Controls.Add(this.dgvOdemeler);
+            this.Controls.Add(this.btnGeri);
+            this.Controls.Add(this.btnOdeme);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.dateTimePicker1);
-            this.Controls.Add(this.guna2TextBox2);
-            this.Controls.Add(this.guna2TextBox1);
+            this.Controls.Add(this.txtTutar);
             this.Controls.Add(this.pictureBox2);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.lblKapat);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -230,7 +257,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Odeme";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOdemeler)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -239,16 +266,17 @@
         #endregion
 
         private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblKapat;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox2;
-        private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private Guna.UI2.WinForms.Guna2TextBox txtTutar;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Button btnOdeme;
+        private System.Windows.Forms.Button btnGeri;
+        private System.Windows.Forms.DataGridView dgvOdemeler;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpTarih;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbUye;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblToplam;
     }
 }

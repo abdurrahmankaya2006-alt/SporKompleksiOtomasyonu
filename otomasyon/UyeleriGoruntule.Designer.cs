@@ -34,14 +34,14 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UyeleriGoruntule));
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.guna2DataGridView1 = new Guna.UI2.WinForms.Guna2DataGridView();
+            this.lblKapat = new System.Windows.Forms.Label();
+            this.dgvUyeler = new Guna.UI2.WinForms.Guna2DataGridView();
             this.txtArama = new Guna.UI2.WinForms.Guna2TextBox();
             this.btnAra = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
             this.btnGeri = new System.Windows.Forms.Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.guna2DataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUyeler)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -68,23 +68,24 @@
             this.label1.TabIndex = 4;
             this.label1.Text = "TORA GYM";
             // 
-            // label3
+            // lblKapat
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label3.ForeColor = System.Drawing.Color.DarkOrange;
-            this.label3.Location = new System.Drawing.Point(842, 9);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(37, 37);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "X";
+            this.lblKapat.AutoSize = true;
+            this.lblKapat.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblKapat.ForeColor = System.Drawing.Color.DarkOrange;
+            this.lblKapat.Location = new System.Drawing.Point(842, 9);
+            this.lblKapat.Name = "lblKapat";
+            this.lblKapat.Size = new System.Drawing.Size(37, 37);
+            this.lblKapat.TabIndex = 6;
+            this.lblKapat.Text = "X";
+            this.lblKapat.Click += new System.EventHandler(this.lblKapat_Click);
             // 
-            // guna2DataGridView1
+            // dgvUyeler
             // 
-            this.guna2DataGridView1.AllowUserToAddRows = false;
-            this.guna2DataGridView1.AllowUserToDeleteRows = false;
+            this.dgvUyeler.AllowUserToAddRows = false;
+            this.dgvUyeler.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
-            this.guna2DataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvUyeler.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
@@ -92,9 +93,8 @@
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.guna2DataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.guna2DataGridView1.ColumnHeadersHeight = 4;
-            this.guna2DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            this.dgvUyeler.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvUyeler.ColumnHeadersHeight = 40;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
@@ -102,30 +102,31 @@
             dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.guna2DataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            this.guna2DataGridView1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.guna2DataGridView1.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            this.guna2DataGridView1.Location = new System.Drawing.Point(0, 192);
-            this.guna2DataGridView1.Name = "guna2DataGridView1";
-            this.guna2DataGridView1.ReadOnly = true;
-            this.guna2DataGridView1.RowHeadersVisible = false;
-            this.guna2DataGridView1.RowHeadersWidth = 51;
-            this.guna2DataGridView1.RowTemplate.Height = 24;
-            this.guna2DataGridView1.Size = new System.Drawing.Size(891, 424);
-            this.guna2DataGridView1.TabIndex = 33;
-            this.guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
-            this.guna2DataGridView1.ThemeStyle.HeaderStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.guna2DataGridView1.ThemeStyle.HeaderStyle.Height = 4;
-            this.guna2DataGridView1.ThemeStyle.ReadOnly = true;
-            this.guna2DataGridView1.ThemeStyle.RowsStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.guna2DataGridView1.ThemeStyle.RowsStyle.Height = 24;
+            this.dgvUyeler.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvUyeler.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.dgvUyeler.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            this.dgvUyeler.Location = new System.Drawing.Point(0, 192);
+            this.dgvUyeler.Name = "dgvUyeler";
+            this.dgvUyeler.ReadOnly = true;
+            this.dgvUyeler.RowHeadersVisible = false;
+            this.dgvUyeler.RowHeadersWidth = 51;
+            this.dgvUyeler.RowTemplate.Height = 24;
+            this.dgvUyeler.Size = new System.Drawing.Size(891, 424);
+            this.dgvUyeler.TabIndex = 33;
+            this.dgvUyeler.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
+            this.dgvUyeler.ThemeStyle.HeaderStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dgvUyeler.ThemeStyle.HeaderStyle.HeaightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvUyeler.ThemeStyle.HeaderStyle.Height = 40;
+            this.dgvUyeler.ThemeStyle.ReadOnly = true;
+            this.dgvUyeler.ThemeStyle.RowsStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.dgvUyeler.ThemeStyle.RowsStyle.Height = 24;
             // 
             // txtArama
             // 
             this.txtArama.BorderColor = System.Drawing.Color.DarkOrange;
             this.txtArama.BorderRadius = 8;
             this.txtArama.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtArama.DefaultText = "arama yapınız";
+            this.txtArama.DefaultText = "";
             this.txtArama.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
             this.txtArama.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtArama.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
@@ -138,10 +139,11 @@
             this.txtArama.Location = new System.Drawing.Point(67, 137);
             this.txtArama.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtArama.Name = "txtArama";
-            this.txtArama.PlaceholderText = "";
+            this.txtArama.PlaceholderText = "arama yapınız";
             this.txtArama.SelectedText = "";
             this.txtArama.Size = new System.Drawing.Size(312, 48);
             this.txtArama.TabIndex = 34;
+            this.txtArama.TextChanged += new System.EventHandler(this.txtArama_TextChanged);
             // 
             // btnAra
             // 
@@ -156,6 +158,7 @@
             this.btnAra.TabIndex = 35;
             this.btnAra.Text = "Ara";
             this.btnAra.UseVisualStyleBackColor = false;
+            this.btnAra.Click += new System.EventHandler(this.btnAra_Click);
             // 
             // btnReset
             // 
@@ -170,6 +173,7 @@
             this.btnReset.TabIndex = 36;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = false;
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
             // btnGeri
             // 
@@ -184,6 +188,7 @@
             this.btnGeri.TabIndex = 37;
             this.btnGeri.Text = "Geri";
             this.btnGeri.UseVisualStyleBackColor = false;
+            this.btnGeri.Click += new System.EventHandler(this.btnGeri_Click);
             // 
             // pictureBox2
             // 
@@ -206,15 +211,15 @@
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnAra);
             this.Controls.Add(this.txtArama);
-            this.Controls.Add(this.guna2DataGridView1);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.dgvUyeler);
+            this.Controls.Add(this.lblKapat);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "UyeleriGoruntule";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "UyeleriGoruntule";
-            ((System.ComponentModel.ISupportInitialize)(this.guna2DataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUyeler)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -225,8 +230,8 @@
 
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label3;
-        private Guna.UI2.WinForms.Guna2DataGridView guna2DataGridView1;
+        private System.Windows.Forms.Label lblKapat;
+        private Guna.UI2.WinForms.Guna2DataGridView dgvUyeler;
         private Guna.UI2.WinForms.Guna2TextBox txtArama;
         private System.Windows.Forms.Button btnAra;
         private System.Windows.Forms.Button btnReset;

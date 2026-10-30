@@ -34,7 +34,7 @@
             this.txtAdSoyad = new Guna.UI2.WinForms.Guna2TextBox();
             this.txtTelefon = new Guna.UI2.WinForms.Guna2TextBox();
             this.txtAylikTutar = new Guna.UI2.WinForms.Guna2TextBox();
-            this.guna2ComboBox1 = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbCinsiyet = new Guna.UI2.WinForms.Guna2ComboBox();
             this.cmbZamanlama = new Guna.UI2.WinForms.Guna2ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -148,26 +148,26 @@
             this.txtAylikTutar.Size = new System.Drawing.Size(176, 48);
             this.txtAylikTutar.TabIndex = 8;
             // 
-            // guna2ComboBox1
+            // cmbCinsiyet
             // 
-            this.guna2ComboBox1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2ComboBox1.BorderColor = System.Drawing.Color.DarkOrange;
-            this.guna2ComboBox1.BorderRadius = 8;
-            this.guna2ComboBox1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.guna2ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.guna2ComboBox1.FillColor = System.Drawing.Color.DimGray;
-            this.guna2ComboBox1.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2ComboBox1.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.guna2ComboBox1.Font = new System.Drawing.Font("Century Gothic", 7.8F);
-            this.guna2ComboBox1.ForeColor = System.Drawing.Color.White;
-            this.guna2ComboBox1.ItemHeight = 30;
-            this.guna2ComboBox1.Items.AddRange(new object[] {
+            this.cmbCinsiyet.BackColor = System.Drawing.Color.Transparent;
+            this.cmbCinsiyet.BorderColor = System.Drawing.Color.DarkOrange;
+            this.cmbCinsiyet.BorderRadius = 8;
+            this.cmbCinsiyet.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbCinsiyet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCinsiyet.FillColor = System.Drawing.Color.DimGray;
+            this.cmbCinsiyet.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbCinsiyet.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbCinsiyet.Font = new System.Drawing.Font("Century Gothic", 7.8F);
+            this.cmbCinsiyet.ForeColor = System.Drawing.Color.White;
+            this.cmbCinsiyet.ItemHeight = 30;
+            this.cmbCinsiyet.Items.AddRange(new object[] {
             "Erkek",
             "Kadın"});
-            this.guna2ComboBox1.Location = new System.Drawing.Point(69, 267);
-            this.guna2ComboBox1.Name = "guna2ComboBox1";
-            this.guna2ComboBox1.Size = new System.Drawing.Size(176, 36);
-            this.guna2ComboBox1.TabIndex = 9;
+            this.cmbCinsiyet.Location = new System.Drawing.Point(69, 267);
+            this.cmbCinsiyet.Name = "cmbCinsiyet";
+            this.cmbCinsiyet.Size = new System.Drawing.Size(176, 36);
+            this.cmbCinsiyet.TabIndex = 9;
             // 
             // cmbZamanlama
             // 
@@ -317,7 +317,7 @@
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.cmbZamanlama);
-            this.Controls.Add(this.guna2ComboBox1);
+            this.Controls.Add(this.cmbCinsiyet);
             this.Controls.Add(this.txtAylikTutar);
             this.Controls.Add(this.txtTelefon);
             this.Controls.Add(this.txtAdSoyad);
@@ -341,7 +341,7 @@
         private Guna.UI2.WinForms.Guna2TextBox txtAdSoyad;
         private Guna.UI2.WinForms.Guna2TextBox txtTelefon;
         private Guna.UI2.WinForms.Guna2TextBox txtAylikTutar;
-        private Guna.UI2.WinForms.Guna2ComboBox guna2ComboBox1;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbCinsiyet;
         private Guna.UI2.WinForms.Guna2ComboBox cmbZamanlama;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;

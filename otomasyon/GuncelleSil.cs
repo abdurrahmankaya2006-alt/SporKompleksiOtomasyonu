@@ -116,6 +116,15 @@ namespace otomasyon
                 return;
             }
 
+            DataTable odemeSayisi = Veritabani.Sorgula(
+                "SELECT COUNT(*) FROM Odemeler WHERE UyeId=@id",
+                new SQLiteParameter("@id", secilenId));
+            if (Convert.ToInt32(odemeSayisi.Rows[0][0]) > 0)
+            {
+                MessageBox.Show("Bu üyenin ödeme kayıtları var, silinemez.");
+                return;
+            }
+
             DialogResult cevap = MessageBox.Show(
                 "Seçili üye silinsin mi?", "Silme onayı",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning);

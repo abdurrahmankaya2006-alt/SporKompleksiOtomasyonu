@@ -26,20 +26,28 @@ namespace otomasyon
                 SQLiteConnection.CreateFile(DosyaYolu);
 
             Calistir(@"CREATE TABLE IF NOT EXISTS Uyeler (
-    UyeId INTEGER PRIMARY KEY AUTOINCREMENT,
-    AdSoyad TEXT NOT NULL,
-    Telefon TEXT,
-    DogumTarihi TEXT NOT NULL,
-    Cinsiyet TEXT,
-    AylikTutar REAL,
-    Zamanlama TEXT
-);");
+                UyeId INTEGER PRIMARY KEY AUTOINCREMENT,
+                AdSoyad TEXT NOT NULL,
+                Telefon TEXT,
+                DogumTarihi TEXT NOT NULL,
+                Cinsiyet TEXT,
+                AylikTutar REAL,
+                Zamanlama TEXT
+            );");
 
             Calistir(@"CREATE TABLE IF NOT EXISTS Kullanicilar (
                 KullaniciId INTEGER PRIMARY KEY AUTOINCREMENT,
                 KullaniciAdi TEXT NOT NULL UNIQUE,
                 SifreHash TEXT NOT NULL,
                 Rol TEXT NOT NULL
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Odemeler (
+                OdemeId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UyeId INTEGER NOT NULL,
+                Tarih TEXT NOT NULL,
+                Tutar REAL NOT NULL,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId)
             );");
 
             var sayi = Sorgula("SELECT COUNT(*) FROM Kullanicilar");
