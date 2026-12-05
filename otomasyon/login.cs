@@ -18,7 +18,8 @@ namespace otomasyon
             InitializeComponent();
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+       
+          private void btnLogin_Click(object sender, EventArgs e)
         {
             string kadi = txtKullaniciAdi.Text.Trim();
             string sifre = txtSifre.Text;
@@ -40,11 +41,25 @@ namespace otomasyon
                 return;
             }
 
+            string rol = sonuc.Rows[0]["Rol"].ToString();
+            Oturum.KullaniciAdi = kadi;
+            Oturum.Rol = rol;
+
+            if (rol == "Resepsiyon")
+            {
+                FrmResepsiyon resepsiyon = new FrmResepsiyon(kadi);
+                resepsiyon.FormClosed += (s, a) => { txtSifre.Clear(); this.Show(); };
+                resepsiyon.Show();
+                this.Hide();
+                return;
+            }
+
             anaSayfa ana = new anaSayfa();
             ana.FormClosed += (s, a) => Application.Exit();
             ana.Show();
             this.Hide();
         }
+        
 
         private void lblKapat_Click(object sender, EventArgs e)
         {

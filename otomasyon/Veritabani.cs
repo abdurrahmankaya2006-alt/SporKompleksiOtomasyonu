@@ -50,14 +50,180 @@ namespace otomasyon
                 FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId)
             );");
 
-            var sayi = Sorgula("SELECT COUNT(*) FROM Kullanicilar");
-            if (Convert.ToInt32(sayi.Rows[0][0]) == 0)
+            Calistir(@"CREATE TABLE IF NOT EXISTS Paketler (
+                PaketId INTEGER PRIMARY KEY AUTOINCREMENT,
+                Ad TEXT NOT NULL UNIQUE,
+                SureAy INTEGER NOT NULL,
+                Fiyat REAL NOT NULL
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Uyelikler (
+                UyelikId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UyeId INTEGER NOT NULL,
+                PaketId INTEGER NOT NULL,
+                Baslangic TEXT NOT NULL,
+                Bitis TEXT NOT NULL,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId),
+                FOREIGN KEY (PaketId) REFERENCES Paketler(PaketId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Yoklamalar (
+                YoklamaId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UyeId INTEGER NOT NULL,
+                GirisZamani TEXT NOT NULL,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Urunler (
+                UrunId INTEGER PRIMARY KEY AUTOINCREMENT,
+                Ad TEXT NOT NULL UNIQUE,
+                Kategori TEXT NOT NULL,
+                Fiyat REAL NOT NULL,
+                Stok INTEGER NOT NULL
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Satislar (
+                SatisId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UrunId INTEGER NOT NULL,
+                Adet INTEGER NOT NULL,
+                BirimFiyat REAL NOT NULL,
+                Toplam REAL NOT NULL,
+                OdemeTuru TEXT,
+                Tarih TEXT NOT NULL,
+                FOREIGN KEY (UrunId) REFERENCES Urunler(UrunId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Olcumler (
+                OlcumId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UyeId INTEGER NOT NULL,
+                Tarih TEXT NOT NULL,
+                BoyCm REAL NOT NULL,
+                KiloKg REAL NOT NULL,
+                YagOrani REAL,
+                Bmi REAL NOT NULL,
+                Aciklama TEXT,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Antrenorler (
+                AntrenorId INTEGER PRIMARY KEY AUTOINCREMENT,
+                AdSoyad TEXT NOT NULL,
+                Telefon TEXT,
+                Uzmanlik TEXT,
+                Ucret REAL
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS UyeAntrenorler (
+                UyeId INTEGER PRIMARY KEY,
+                AntrenorId INTEGER NOT NULL,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId),
+                FOREIGN KEY (AntrenorId) REFERENCES Antrenorler(AntrenorId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS AntrenmanProgramlari (
+                ProgramId INTEGER PRIMARY KEY AUTOINCREMENT,
+                UyeId INTEGER NOT NULL,
+                AntrenorId INTEGER,
+                Gun TEXT NOT NULL,
+                Hareket TEXT NOT NULL,
+                SetSayisi INTEGER NOT NULL,
+                Tekrar INTEGER NOT NULL,
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId),
+                FOREIGN KEY (AntrenorId) REFERENCES Antrenorler(AntrenorId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Dersler (
+                DersId INTEGER PRIMARY KEY AUTOINCREMENT,
+                Ad TEXT NOT NULL,
+                AntrenorId INTEGER,
+                Gun TEXT NOT NULL,
+                Saat TEXT NOT NULL,
+                Kontenjan INTEGER NOT NULL,
+                FOREIGN KEY (AntrenorId) REFERENCES Antrenorler(AntrenorId)
+            );");
+
+            Calistir(@"CREATE TABLE IF NOT EXISTS Rezervasyonlar (
+                RezervasyonId INTEGER PRIMARY KEY AUTOINCREMENT,
+                DersId INTEGER NOT NULL,
+                UyeId INTEGER NOT NULL,
+                Tarih TEXT NOT NULL,
+                UNIQUE (DersId, UyeId, Tarih),
+                FOREIGN KEY (DersId) REFERENCES Dersler(DersId),
+                FOREIGN KEY (UyeId) REFERENCES Uyeler(UyeId)
+            );");
+
+            // Odemeler tablosu eski kurulumdaysa yeni sütunları ekler (veri silinmez).
+            SutunYoksaEkle("Odemeler", "PaketAd", "TEXT");
+            SutunYoksaEkle("Odemeler", "OdemeTuru", "TEXT");
+            SutunYoksaEkle("Odemeler", "IndirimYuzde", "REAL");
+
+            // Hazır paketler (tablo boşsa eklenir)
+            var paketSayisi = Sorgula("SELECT COUNT(*) FROM Paketler");
+            if (Convert.ToInt32(paketSayisi.Rows[0][0]) == 0)
+            {
+                PaketEkle("Aylık", 1, 1500);
+                PaketEkle("3 Aylık", 3, 4000);
+                PaketEkle("6 Aylık", 6, 7500);
+                PaketEkle("Yıllık", 12, 13000);
+            }
+
+            // Örnek ürünler (tablo boşsa eklenir)
+            var urunSayisi = Sorgula("SELECT COUNT(*) FROM Urunler");
+            if (Convert.ToInt32(urunSayisi.Rows[0][0]) == 0)
+            {
+                UrunEkle("Su 0,5 L", "İçecek", 15, 50);
+                UrunEkle("Enerji İçeceği", "İçecek", 60, 30);
+                UrunEkle("Protein Bar", "Yiyecek", 75, 40);
+                UrunEkle("Whey Protein 900 g", "Takviye", 1450, 10);
+                UrunEkle("Kreatin 300 g", "Takviye", 800, 8);
+                UrunEkle("BCAA 400 g", "Takviye", 650, 4);
+                UrunEkle("Spor Havlusu", "Aksesuar", 150, 12);
+                UrunEkle("Shaker", "Aksesuar", 120, 15);
+            }
+
+            KullaniciYoksaEkle("admin", "admin123", "Admin");
+            KullaniciYoksaEkle("resepsiyon", "resepsiyon123", "Resepsiyon");
+        }
+
+        private static void UrunEkle(string ad, string kategori, double fiyat, int stok)
+        {
+            Calistir("INSERT INTO Urunler (Ad, Kategori, Fiyat, Stok) VALUES (@a, @k, @f, @s)",
+                new SQLiteParameter("@a", ad),
+                new SQLiteParameter("@k", kategori),
+                new SQLiteParameter("@f", fiyat),
+                new SQLiteParameter("@s", stok));
+        }
+
+        private static void PaketEkle(string ad, int sureAy, double fiyat)
+        {
+            Calistir("INSERT INTO Paketler (Ad, SureAy, Fiyat) VALUES (@a, @s, @f)",
+                new SQLiteParameter("@a", ad),
+                new SQLiteParameter("@s", sureAy),
+                new SQLiteParameter("@f", fiyat));
+        }
+
+        private static void KullaniciYoksaEkle(string kadi, string sifre, string rol)
+        {
+            var sonuc = Sorgula("SELECT COUNT(*) FROM Kullanicilar WHERE KullaniciAdi=@k",
+                new SQLiteParameter("@k", kadi));
+            if (Convert.ToInt32(sonuc.Rows[0][0]) == 0)
             {
                 Calistir("INSERT INTO Kullanicilar (KullaniciAdi, SifreHash, Rol) VALUES (@k, @s, @r)",
-                    new SQLiteParameter("@k", "admin"),
-                    new SQLiteParameter("@s", Hashle("admin123")),
-                    new SQLiteParameter("@r", "Admin"));
+                    new SQLiteParameter("@k", kadi),
+                    new SQLiteParameter("@s", Hashle(sifre)),
+                    new SQLiteParameter("@r", rol));
             }
+        }
+
+        private static void SutunYoksaEkle(string tablo, string sutun, string tur)
+        {
+            DataTable bilgi = Sorgula("PRAGMA table_info(" + tablo + ")");
+            foreach (DataRow satir in bilgi.Rows)
+            {
+                if (string.Equals(Convert.ToString(satir["name"]), sutun, StringComparison.OrdinalIgnoreCase))
+                    return;
+            }
+            Calistir("ALTER TABLE " + tablo + " ADD COLUMN " + sutun + " " + tur);
         }
 
         public static int Calistir(string sql, params SQLiteParameter[] parametreler)

@@ -17,7 +17,7 @@ namespace otomasyon
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Veritabani.Hazirla();
-            Application.Run(new login());
+            Application.Run(new FrmGiris());
         }
     }
 }

@@ -32,10 +32,10 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnUyeEkle = new Guna.UI2.WinForms.Guna2Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnUyeListesi = new Guna.UI2.WinForms.Guna2Button();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.btnOdeme = new Guna.UI2.WinForms.Guna2Button();
             this.btnGuncelleSil = new Guna.UI2.WinForms.Guna2Button();
-            this.btnUyeListesi = new Guna.UI2.WinForms.Guna2Button();
             this.lblKapat = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
@@ -70,7 +70,7 @@
             this.btnUyeEkle.HoverState.ForeColor = System.Drawing.Color.White;
             this.btnUyeEkle.Location = new System.Drawing.Point(231, 11);
             this.btnUyeEkle.Name = "btnUyeEkle";
-            this.btnUyeEkle.Size = new System.Drawing.Size(132, 44);
+            this.btnUyeEkle.Size = new System.Drawing.Size(132, 53);
             this.btnUyeEkle.TabIndex = 1;
             this.btnUyeEkle.Text = "Üye Ekle";
             this.btnUyeEkle.Click += new System.EventHandler(this.btnUyeEkle_Click);
@@ -84,17 +84,39 @@
             this.panel1.Controls.Add(this.btnUyeEkle);
             this.panel1.Controls.Add(this.btnGuncelleSil);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 528);
+            this.panel1.Location = new System.Drawing.Point(0, 504);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(915, 58);
+            this.panel1.Size = new System.Drawing.Size(915, 82);
             this.panel1.TabIndex = 2;
+            // 
+            // btnUyeListesi
+            // 
+            this.btnUyeListesi.BorderColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.BorderRadius = 10;
+            this.btnUyeListesi.BorderThickness = 2;
+            this.btnUyeListesi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUyeListesi.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeListesi.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnUyeListesi.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnUyeListesi.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnUyeListesi.FillColor = System.Drawing.Color.Transparent;
+            this.btnUyeListesi.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUyeListesi.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.HoverState.FillColor = System.Drawing.Color.DarkOrange;
+            this.btnUyeListesi.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnUyeListesi.Location = new System.Drawing.Point(568, 11);
+            this.btnUyeListesi.Name = "btnUyeListesi";
+            this.btnUyeListesi.Size = new System.Drawing.Size(132, 53);
+            this.btnUyeListesi.TabIndex = 6;
+            this.btnUyeListesi.Text = "Üye Listesi";
+            this.btnUyeListesi.Click += new System.EventHandler(this.btnUyeListesi_Click);
             // 
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
             this.pictureBox2.Location = new System.Drawing.Point(12, 8);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(181, 47);
+            this.pictureBox2.Size = new System.Drawing.Size(185, 62);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 3;
             this.pictureBox2.TabStop = false;
@@ -116,7 +138,7 @@
             this.btnOdeme.HoverState.ForeColor = System.Drawing.Color.White;
             this.btnOdeme.Location = new System.Drawing.Point(738, 11);
             this.btnOdeme.Name = "btnOdeme";
-            this.btnOdeme.Size = new System.Drawing.Size(132, 44);
+            this.btnOdeme.Size = new System.Drawing.Size(132, 53);
             this.btnOdeme.TabIndex = 5;
             this.btnOdeme.Text = "Ödeme";
             this.btnOdeme.Click += new System.EventHandler(this.btnOdeme_Click);
@@ -138,32 +160,10 @@
             this.btnGuncelleSil.HoverState.ForeColor = System.Drawing.Color.White;
             this.btnGuncelleSil.Location = new System.Drawing.Point(399, 11);
             this.btnGuncelleSil.Name = "btnGuncelleSil";
-            this.btnGuncelleSil.Size = new System.Drawing.Size(132, 44);
+            this.btnGuncelleSil.Size = new System.Drawing.Size(132, 53);
             this.btnGuncelleSil.TabIndex = 3;
             this.btnGuncelleSil.Text = "Güncelle/Sil";
             this.btnGuncelleSil.Click += new System.EventHandler(this.btnGuncelleSil_Click);
-            // 
-            // btnUyeListesi
-            // 
-            this.btnUyeListesi.BorderColor = System.Drawing.Color.DarkOrange;
-            this.btnUyeListesi.BorderRadius = 10;
-            this.btnUyeListesi.BorderThickness = 2;
-            this.btnUyeListesi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUyeListesi.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnUyeListesi.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnUyeListesi.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnUyeListesi.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnUyeListesi.FillColor = System.Drawing.Color.Transparent;
-            this.btnUyeListesi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnUyeListesi.ForeColor = System.Drawing.Color.DarkOrange;
-            this.btnUyeListesi.HoverState.FillColor = System.Drawing.Color.DarkOrange;
-            this.btnUyeListesi.HoverState.ForeColor = System.Drawing.Color.White;
-            this.btnUyeListesi.Location = new System.Drawing.Point(568, 11);
-            this.btnUyeListesi.Name = "btnUyeListesi";
-            this.btnUyeListesi.Size = new System.Drawing.Size(132, 44);
-            this.btnUyeListesi.TabIndex = 6;
-            this.btnUyeListesi.Text = "Üye Listesi";
-            this.btnUyeListesi.Click += new System.EventHandler(this.btnUyeListesi_Click);
             // 
             // lblKapat
             // 

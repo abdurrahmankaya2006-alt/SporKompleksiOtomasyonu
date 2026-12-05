@@ -20,6 +20,7 @@ namespace otomasyon
         {
             InitializeComponent();
             Listele();
+            if (Oturum.Rol != "Admin") btnSil.Visible = false;
         }
 
         private void Listele()
