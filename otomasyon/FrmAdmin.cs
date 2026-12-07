@@ -83,9 +83,9 @@ namespace otomasyon
                 e.Graphics.DrawRectangle(new Pen(GymTheme.Orange, 2), 1, 1, menu.Width - 3, menu.Height - 3);
             Controls.Add(menu);
 
-            Tus(menu, "Üye Ekle", 0, 0, (s, e) => FormAc(new UyeEkle()));
-            Tus(menu, "Üye Güncelle / Sil", 1, 0, (s, e) => FormAc(new GuncelleSil()));
-            Tus(menu, "Üye Listesi", 2, 0, (s, e) => FormAc(new UyeleriGoruntule()));
+            Tus(menu, "Üye Ekle", 0, 0, (s, e) => FormAc(new FrmUyeEkle()));
+            Tus(menu, "Üye Güncelle / Sil", 1, 0, (s, e) => FormAc(new FrmUyeGuncelle()));
+            Tus(menu, "Üye Listesi", 2, 0, (s, e) => FormAc(new FrmUyeListesi()));
             Tus(menu, "Ödeme", 3, 0, (s, e) => FormAc(new FrmOdeme()));
 
             Tus(menu, "Yoklama", 0, 1, (s, e) => FormAc(new FrmYoklama()));
@@ -95,8 +95,10 @@ namespace otomasyon
 
             Tus(menu, "Ürün / Stok", 0, 2, (s, e) => FormAc(new FrmUrunler()));
             Tus(menu, "Antrenman Programı", 1, 2, (s, e) => FormAc(new FrmProgram()));
-            Tus(menu, "Ders Programı", 2, 2, (s, e) => Yakinda("Ders programı"));
-            Tus(menu, "Raporlar", 3, 2, (s, e) => Yakinda("Raporlar"));
+            Tus(menu, "Ders Programı", 2, 2, (s, e) => FormAc(new FrmDersler()));
+            Tus(menu, "Ders Kaydı", 0, 3, (s, e) => FormAc(new FrmDersKaydi()));
+            Tus(menu, "Paket Yönetimi", 1, 3, (s, e) => FormAc(new FrmPaketler()));
+            Tus(menu, "Raporlar", 3, 2, (s, e) => FormAc(new FrmRaporlar()));
 
             Tus(menu, "Çıkış", 3, 3, (s, e) => Close());
 

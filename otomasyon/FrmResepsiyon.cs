@@ -58,12 +58,12 @@ namespace otomasyon
                 Dock = DockStyle.Bottom,
                 Height = 68,
                 BackColor = GymTheme.Black,
-                ColumnCount = 7,
+                ColumnCount = 8,
                 RowCount = 1,
                 Padding = new Padding(10, 10, 10, 10)
             };
-            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 18));   // logo
-            for (int i = 0; i < 5; i++) alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16));
+            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));   // logo
+            for (int i = 0; i < 6; i++) alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14));
             alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));   // çıkış
             alt.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
@@ -83,11 +83,12 @@ namespace otomasyon
             alt.Controls.Add(logo, 0, 0);
 
             alt.Controls.Add(MakeBtn("Yoklama", (s, e) => FormAc(new FrmYoklama())), 1, 0);
-            alt.Controls.Add(MakeBtn("Mini Shop", (s, e) => FormAc(new FrmMiniShop())), 2, 0);
-            alt.Controls.Add(MakeBtn("Ödeme", (s, e) => FormAc(new FrmOdeme())), 3, 0);
-            alt.Controls.Add(MakeBtn("Üye Güncelle", (s, e) => FormAc(new GuncelleSil())), 4, 0);
-            alt.Controls.Add(MakeBtn("Yeni Üye Ekle", (s, e) => FormAc(new UyeEkle())), 5, 0);
-            alt.Controls.Add(MakeBtn("Çıkış", (s, e) => Close()), 6, 0);
+            alt.Controls.Add(MakeBtn("Ders Kaydı", (s, e) => FormAc(new FrmDersKaydi())), 2, 0);
+            alt.Controls.Add(MakeBtn("Mini Shop", (s, e) => FormAc(new FrmMiniShop())), 3, 0);
+            alt.Controls.Add(MakeBtn("Ödeme", (s, e) => FormAc(new FrmOdeme())), 4, 0);
+            alt.Controls.Add(MakeBtn("Üye Güncelle", (s, e) => FormAc(new FrmUyeGuncelle())), 5, 0);
+            alt.Controls.Add(MakeBtn("Yeni Üye", (s, e) => FormAc(new FrmUyeEkle())), 6, 0);
+            alt.Controls.Add(MakeBtn("Çıkış", (s, e) => Close()), 7, 0);
 
             Controls.Add(alt);
         }

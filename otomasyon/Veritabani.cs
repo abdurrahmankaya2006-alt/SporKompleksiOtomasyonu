@@ -156,6 +156,7 @@ namespace otomasyon
             SutunYoksaEkle("Odemeler", "PaketAd", "TEXT");
             SutunYoksaEkle("Odemeler", "OdemeTuru", "TEXT");
             SutunYoksaEkle("Odemeler", "IndirimYuzde", "REAL");
+            SutunYoksaEkle("Paketler", "Aktif", "INTEGER NOT NULL DEFAULT 1");
 
             // Hazır paketler (tablo boşsa eklenir)
             var paketSayisi = Sorgula("SELECT COUNT(*) FROM Paketler");

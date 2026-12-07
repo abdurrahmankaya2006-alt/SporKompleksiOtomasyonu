@@ -231,7 +231,7 @@ namespace otomasyon
         // ---------------- Veritabanı işleri ----------------
         private void PaketleriYukle()
         {
-            DataTable t = Veritabani.Sorgula("SELECT PaketId, Ad, SureAy, Fiyat FROM Paketler ORDER BY SureAy");
+            DataTable t = Veritabani.Sorgula("SELECT PaketId, Ad, SureAy, Fiyat FROM Paketler WHERE IFNULL(Aktif, 1) = 1 ORDER BY SureAy");
             foreach (DataRow r in t.Rows)
             {
                 cmbPaket.Items.Add(new Paket
