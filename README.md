@@ -50,14 +50,14 @@ F5 ile çalıştırın. Veritabanı tabloları ilk açılışta otomatik oluştu
 Demo yönetici ve resepsiyon girişi: admin / admin123 , resepsiyon / resepsiyon123
 
 Ekip
-Ad Soyad	Öğrenci No
-Abdurrahman Kaya	25bilp0017
-Ömer Faruk Limon	24bilp0113
-Yunus Emre Akaydın	25bilp0072
-Kara Esma Gül	25bilp0026
-Ertuğrul Yolcuoğlu	25bilp0061
+Ad Soyad	
+Abdurrahman Kaya	
+Ömer Faruk Limon	
+Yunus Emre Akaydın	
+Kara Esma Gül	
+Ertuğrul Yolcuoğlu	
 
-Dersin yürütücüsü: Öner Aytaş
+
 
 bazı ekran görüntüleri : 
 
