@@ -57,7 +57,10 @@ Kara Esma Gül	25bilp0026
 Ertuğrul Yolcuoğlu	25bilp0061
 
 Dersin yürütücüsü: Öner Aytaş
+
 bazı ekran görüntüleri : 
+
+
 <img width="1227" height="791" alt="Ekran görüntüsü 2026-12-19 213259" src="https://github.com/user-attachments/assets/1cff97a7-0fb4-4602-baf1-a68639318d6c" />
 <img width="1202" height="748" alt="Ekran görüntüsü 2026-12-20 221407" src="https://github.com/user-attachments/assets/5096e660-8709-4ab2-b89f-37f3caaaeeb6" />
 <img width="1231" height="787" alt="Ekran görüntüsü 2026-12-20 221431" src="https://github.com/user-attachments/assets/85fe7272-24c9-42b3-8979-b252953c169b" />
