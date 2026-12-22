@@ -5,28 +5,48 @@ Spor salonlarında üyelik, ödeme, giriş, satış, ders ve antrenör işlemler
 Yönetim paneli
 
 Özellikler
-Roller: Yönetici, Resepsiyon ve Antrenör için ayrı paneller
-Üyelik: Üye kaydı, paket yönetimi, ödeme, otomatik süre uzatma, yoklama
-Antrenman: Antrenör ataması, antrenman programı, ölçüm / BMI takibi
-Dersler: Grup dersleri, rezervasyon, kontenjan ve çakışma kontrolü
-Mini Shop: Sepetli satış, stok takibi, kritik stok uyarısı
-Raporlar: Gelir, devam, paket dağılımı, ürün satışları; CSV dışa aktarma
-Ekran Görüntüleri
-Resepsiyon paneli	Ödeme
-Resepsiyon	Ödeme
-Ölçüm / BMI	Antrenör paneli
-BMI	Antrenör
+
+Yönetici paneli
+
+Özet kartlar: toplam üye, aktif üyelik, 7 gün içinde bitecek üyelik, bugünkü gelir
+Son 7 günün gelir grafiği
+Üye, paket, ürün/stok, antrenör ve ders programı yönetimi
+Raporlar: gelir, devam, devamsız üyeler, paket dağılımı, ürün satışları; CSV aktarma
+
+Resepsiyon paneli
+
+Yeni üye kaydı ve üye güncelleme
+İndirimli ödeme alma, yoklama, ders kaydı
+Mini Shop: sepetli satış ve fiş numarası
+
+Antrenör paneli
+
+Kendi üyeleri ve dersleri
+Antrenman programı, ölçüm / BMI ve gelişim grafiği
+Üye profili ve ders kaydı
+Otomatik İş Kuralları
+Ödeme alınınca üyelik bitiş tarihi otomatik hesaplanır.
+Üyeliği bitmiş üyenin girişi ve ders kaydı engellenir.
+Satışta stok otomatik düşer, 5 ve altı için uyarı verilir.
+Ders kontenjanı ve antrenör çakışması kontrol edilir.
+Şifreler veritabanında SHA-256 özeti olarak saklanır.
+
 Kullanılan Teknolojiler
 
 C# · Windows Forms (.NET Framework 4.7.2) · SQLite · Guna UI2 · Visual Studio 2022
 
-Kurulum
+Gereksinimler
+Windows 10 veya 11
+Visual Studio 2022 (".NET masaüstü geliştirme" iş yükü)
+.NET Framework 4.7.2
+Ayrı bir veritabanı sunucusu gerekmez (SQLite)
+Kurulum ve Çalıştırma
 Depoyu indirin: git clone https://github.com/abdurrahmankaya2006-alt/SporKompleksiOtomasyonu.git
 .sln dosyasını Visual Studio 2022 ile açın.
 NuGet paketlerini geri yükleyin (Restore NuGet Packages).
 F5 ile çalıştırın. Veritabanı tabloları ilk açılışta otomatik oluşturulur.
 
-Demo yönetici girişi: admin / admin123
+Demo yönetici ve resepsiyon girişi: admin / admin123 , resepsiyon / resepsiyon123
 
 Ekip
 Ad Soyad	Öğrenci No
@@ -37,5 +57,3 @@ Kara Esma Gül	25bilp0026
 Ertuğrul Yolcuoğlu	25bilp0061
 
 Dersin yürütücüsü: Öner Aytaş
-<img width="1231" height="795" alt="tanıtım gif" src="https://github.com/user-attachments/assets/f1e97e92-0705-4587-a6fa-a343c298f307" />
-
