@@ -1,3 +1,4 @@
+<img width="1231" height="795" alt="tanıtım gif" src="https://github.com/user-attachments/assets/c6d8c2b9-97d7-449f-86ce-4ec806415b75" />
 TORA GYM – Spor Kompleksi ve Üye Takibi Otomasyonu
 
 Spor salonlarında üyelik, ödeme, giriş, satış, ders ve antrenör işlemlerini tek uygulamada toplayan masaüstü otomasyonu. Işık Üniversitesi, Bilgisayar Programcılığı, Görsel Programlama II dönem projesi (2026-2027 Güz).
