@@ -215,6 +215,15 @@ namespace otomasyon
             grid.Columns.Add("durum", "Durum");
             grid.Columns.Add("not", "Not");
             grid.Columns["id"].Visible = false;
+            grid.Columns["tarih"].FillWeight = 95;
+            grid.Columns["boy"].FillWeight = 45;
+            grid.Columns["kilo"].FillWeight = 45;
+            grid.Columns["yag"].FillWeight = 50;
+            grid.Columns["bmi"].FillWeight = 50;
+            grid.Columns["durum"].FillWeight = 80;
+            grid.Columns["not"].FillWeight = 190;
+            grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             p.Controls.Add(grid);
 
             p.Controls.Add(new Label
@@ -277,13 +286,13 @@ namespace otomasyon
             if (int.TryParse(giris, out no))
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad, Cinsiyet, DogumTarihi FROM Uyeler WHERE UyeId=@id",
+                    "SELECT UyeId, AdSoyad, Cinsiyet, DogumTarihi FROM Uyeler WHERE UyeId=@id" + Oturum.UyeFiltre("Uyeler"),
                     new SQLiteParameter("@id", no));
             }
             else
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad, Cinsiyet, DogumTarihi FROM Uyeler WHERE AdSoyad LIKE @ad ORDER BY AdSoyad",
+                    "SELECT UyeId, AdSoyad, Cinsiyet, DogumTarihi FROM Uyeler WHERE AdSoyad LIKE @ad" + Oturum.UyeFiltre("Uyeler") + " ORDER BY AdSoyad",
                     new SQLiteParameter("@ad", "%" + giris + "%"));
             }
 

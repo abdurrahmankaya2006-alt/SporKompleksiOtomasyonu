@@ -270,13 +270,13 @@ namespace otomasyon
             if (int.TryParse(giris, out no))
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE UyeId=@id",
+                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE UyeId=@id" + Oturum.UyeFiltre("Uyeler"),
                     new SQLiteParameter("@id", no));
             }
             else
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE AdSoyad LIKE @ad ORDER BY AdSoyad",
+                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE AdSoyad LIKE @ad" + Oturum.UyeFiltre("Uyeler") + " ORDER BY AdSoyad",
                     new SQLiteParameter("@ad", "%" + giris + "%"));
             }
 

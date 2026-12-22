@@ -168,7 +168,7 @@ namespace otomasyon
             }
 
             var sonuc = Veritabani.Sorgula(
-                "SELECT Rol FROM Kullanicilar WHERE KullaniciAdi = @k AND SifreHash = @s",
+                "SELECT Rol, AntrenorId FROM Kullanicilar WHERE KullaniciAdi = @k AND SifreHash = @s",
                 new SQLiteParameter("@k", kadi),
                 new SQLiteParameter("@s", Veritabani.Hashle(sifre)));
 
@@ -183,6 +183,8 @@ namespace otomasyon
             string rol = sonuc.Rows[0]["Rol"].ToString();
             Oturum.KullaniciAdi = kadi;
             Oturum.Rol = rol;
+            Oturum.AntrenorId = sonuc.Rows[0]["AntrenorId"] == DBNull.Value
+                ? 0 : Convert.ToInt32(sonuc.Rows[0]["AntrenorId"]);
 
             if (rol == "Admin")
             {
@@ -197,6 +199,18 @@ namespace otomasyon
                 resepsiyon.FormClosed += (s, a) => GirisiSifirlaVeGoster();
                 Hide();
                 resepsiyon.Show();
+            }
+            else if (rol == "Antrenor")
+            {
+                if (Oturum.AntrenorId == 0)
+                {
+                    lblHata.Text = "Bu kullanıcıya antrenör kaydı bağlı değil.";
+                    return;
+                }
+                var antrenor = new FrmAntrenorPaneli(kadi);
+                antrenor.FormClosed += (s, a) => GirisiSifirlaVeGoster();
+                Hide();
+                antrenor.Show();
             }
             else
             {

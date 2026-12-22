@@ -157,6 +157,18 @@ namespace otomasyon
             SutunYoksaEkle("Odemeler", "OdemeTuru", "TEXT");
             SutunYoksaEkle("Odemeler", "IndirimYuzde", "REAL");
             SutunYoksaEkle("Paketler", "Aktif", "INTEGER NOT NULL DEFAULT 1");
+            SutunYoksaEkle("Satislar", "FisNo", "INTEGER");
+            SutunYoksaEkle("Kullanicilar", "AntrenorId", "INTEGER");
+            SutunYoksaEkle("Yoklamalar", "CikisZamani", "TEXT");
+
+            // Üyelere kart numarası: kart okutunca yoklama otomatik girer / çıkar.
+            bool kartSutunuYeni = SutunYoksaEkle("Uyeler", "KartNo", "TEXT");
+            Calistir("CREATE UNIQUE INDEX IF NOT EXISTS ux_uyeler_kartno ON Uyeler(KartNo) WHERE KartNo IS NOT NULL");
+            if (kartSutunuYeni)
+            {
+                // Sütun yeni eklendiyse mevcut üyelere örnek kart numarası verilir (TG0001, TG0002 ...)
+                Calistir("UPDATE Uyeler SET KartNo = 'TG' || substr('0000' || UyeId, -4) WHERE KartNo IS NULL");
+            }
 
             // Hazır paketler (tablo boşsa eklenir)
             var paketSayisi = Sorgula("SELECT COUNT(*) FROM Paketler");
@@ -184,6 +196,19 @@ namespace otomasyon
 
             KullaniciYoksaEkle("admin", "admin123", "Admin");
             KullaniciYoksaEkle("resepsiyon", "resepsiyon123", "Resepsiyon");
+            AntrenorKullanicisiHazirla();
+        }
+
+        // Hiç antrenör hesabı yoksa demo hesap: antrenor / antrenor123, ilk antrenöre bağlanır (antrenör kaydı varsa).
+        private static void AntrenorKullanicisiHazirla()
+        {
+            var mevcut = Sorgula("SELECT COUNT(*) FROM Kullanicilar WHERE Rol='Antrenor'");
+            if (Convert.ToInt32(mevcut.Rows[0][0]) > 0) return;
+            var ilk = Sorgula("SELECT AntrenorId FROM Antrenorler ORDER BY AntrenorId LIMIT 1");
+            if (ilk.Rows.Count == 0) return;
+            Calistir("INSERT INTO Kullanicilar (KullaniciAdi, SifreHash, Rol, AntrenorId) VALUES ('antrenor', @s, 'Antrenor', @a)",
+                new SQLiteParameter("@s", Hashle("antrenor123")),
+                new SQLiteParameter("@a", Convert.ToInt32(ilk.Rows[0][0])));
         }
 
         private static void UrunEkle(string ad, string kategori, double fiyat, int stok)
@@ -216,15 +241,16 @@ namespace otomasyon
             }
         }
 
-        private static void SutunYoksaEkle(string tablo, string sutun, string tur)
+        private static bool SutunYoksaEkle(string tablo, string sutun, string tur)
         {
             DataTable bilgi = Sorgula("PRAGMA table_info(" + tablo + ")");
             foreach (DataRow satir in bilgi.Rows)
             {
                 if (string.Equals(Convert.ToString(satir["name"]), sutun, StringComparison.OrdinalIgnoreCase))
-                    return;
+                    return false;
             }
             Calistir("ALTER TABLE " + tablo + " ADD COLUMN " + sutun + " " + tur);
+            return true;
         }
 
         public static int Calistir(string sql, params SQLiteParameter[] parametreler)

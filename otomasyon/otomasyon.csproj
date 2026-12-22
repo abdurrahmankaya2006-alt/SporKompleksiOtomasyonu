@@ -72,6 +72,9 @@
     <Compile Include="FrmAntrenorler.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmAntrenorPaneli %281%29.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmDersKaydi.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -102,6 +105,9 @@
     <Compile Include="FrmResepsiyon.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSplash.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmUrunler.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -111,7 +117,13 @@
     <Compile Include="FrmUyeGuncelle.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmUyelerim %281%29.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmUyeListesi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmUyeProfili.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmYoklama.cs">
@@ -194,7 +206,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Gemini_Generated_Image_4na8hv4na8hv4na8.jpg" />
     <Content Include="salon.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

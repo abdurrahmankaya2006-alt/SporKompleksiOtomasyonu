@@ -9,6 +9,7 @@ using System.Windows.Forms;
 namespace otomasyon
 {
     // Antrenör kayıt ve üye atama: antrenörleri yönetir, her üyeye bir antrenör atar.
+    // Yönetici her antrenöre giriş hesabı (kullanıcı adı + şifre) de verebilir.
     public class FrmAntrenorler : Form
     {
         private static readonly CultureInfo TR = new CultureInfo("tr-TR");
@@ -153,9 +154,11 @@ namespace otomasyon
             gridAntrenor.Columns.Add("uzmanlik", "Uzmanlık");
             gridAntrenor.Columns.Add("telefon", "Telefon");
             gridAntrenor.Columns.Add("uye", "Üye");
+            gridAntrenor.Columns.Add("hesap", "Hesap");
             gridAntrenor.Columns.Add("ucretham", "UcretHam");
             gridAntrenor.Columns["id"].Visible = false;
             gridAntrenor.Columns["ucretham"].Visible = false;
+            gridAntrenor.Columns["uye"].FillWeight = 40;
             gridAntrenor.CellClick += GridAntrenor_CellClick;
             p.Controls.Add(gridAntrenor);
 
@@ -184,18 +187,19 @@ namespace otomasyon
                 Dock = DockStyle.Bottom,
                 Height = 68,
                 BackColor = GymTheme.Black,
-                ColumnCount = 5,
+                ColumnCount = 6,
                 RowCount = 1,
                 Padding = new Padding(10)
             };
-            for (int i = 0; i < 5; i++) alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            for (int i = 0; i < 6; i++) alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / 6f));
             alt.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             alt.Controls.Add(MakeBtn("Ekle", (s, e) => Ekle()), 0, 0);
             alt.Controls.Add(MakeBtn("Güncelle", (s, e) => Guncelle()), 1, 0);
             alt.Controls.Add(MakeBtn("Sil", (s, e) => Sil()), 2, 0);
             alt.Controls.Add(MakeBtn("Temizle", (s, e) => Temizle()), 3, 0);
-            alt.Controls.Add(MakeBtn("Kapat", (s, e) => Close()), 4, 0);
+            alt.Controls.Add(MakeBtn("Giriş Hesabı", (s, e) => HesapAc()), 4, 0);
+            alt.Controls.Add(MakeBtn("Kapat", (s, e) => Close()), 5, 0);
             Controls.Add(alt);
         }
 
@@ -204,7 +208,10 @@ namespace otomasyon
         {
             DataTable t = Veritabani.Sorgula(
                 @"SELECT a.AntrenorId, a.AdSoyad, a.Uzmanlik, a.Telefon, a.Ucret,
-                         (SELECT COUNT(*) FROM UyeAntrenorler ua WHERE ua.AntrenorId = a.AntrenorId) AS UyeSayisi
+                         (SELECT COUNT(*) FROM UyeAntrenorler ua WHERE ua.AntrenorId = a.AntrenorId) AS UyeSayisi,
+                         (SELECT k.KullaniciAdi FROM Kullanicilar k
+                          WHERE k.AntrenorId = a.AntrenorId AND k.Rol = 'Antrenor'
+                          ORDER BY k.KullaniciId LIMIT 1) AS Hesap
                   FROM Antrenorler a
                   ORDER BY a.AdSoyad");
 
@@ -212,12 +219,14 @@ namespace otomasyon
             foreach (DataRow r in t.Rows)
             {
                 double ucret = r["Ucret"] == DBNull.Value ? 0 : Convert.ToDouble(r["Ucret"]);
+                string hesap = r["Hesap"] == DBNull.Value ? "-" : r["Hesap"].ToString();
                 gridAntrenor.Rows.Add(
                     r["AntrenorId"].ToString(),
                     r["AdSoyad"].ToString(),
                     Convert.ToString(r["Uzmanlik"]),
                     Convert.ToString(r["Telefon"]),
                     r["UyeSayisi"].ToString(),
+                    hesap,
                     ucret.ToString(CultureInfo.InvariantCulture));
             }
             gridAntrenor.ClearSelection();
@@ -335,7 +344,8 @@ namespace otomasyon
                 new SQLiteParameter("@u", cmbUzmanlik.Text),
                 new SQLiteParameter("@c", (double)ucret));
 
-            MessageBox.Show("Antrenör eklendi.", "TORA GYM", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Antrenör eklendi. Giriş hesabı vermek için tablodan seçip 'Giriş Hesabı' düğmesine basın.",
+                "TORA GYM", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Temizle();
             AntrenorleriListele();
         }
@@ -392,10 +402,12 @@ namespace otomasyon
                 return;
             }
 
-            DialogResult cevap = MessageBox.Show("Seçili antrenör silinsin mi?", "Silme onayı",
+            DialogResult cevap = MessageBox.Show("Seçili antrenör (ve varsa giriş hesabı) silinsin mi?", "Silme onayı",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (cevap != DialogResult.Yes) return;
 
+            Veritabani.Calistir("DELETE FROM Kullanicilar WHERE AntrenorId=@id AND Rol='Antrenor'",
+                new SQLiteParameter("@id", _antrenorId));
             Veritabani.Calistir("DELETE FROM Antrenorler WHERE AntrenorId=@id",
                 new SQLiteParameter("@id", _antrenorId));
 
@@ -422,6 +434,263 @@ namespace otomasyon
             gridAntrenor.ClearSelection();
             UyeleriListele();
             txtAd.Focus();
+        }
+
+        // ---------------- Giriş hesabı ----------------
+        private void HesapAc()
+        {
+            lblBilgi.Text = "";
+            if (_antrenorId == -1)
+            {
+                lblBilgi.Text = "Önce tablodan bir antrenör seçin.";
+                return;
+            }
+
+            using (var f = new HesapFormu(_antrenorId, txtAd.Text.Trim()))
+            {
+                f.ShowDialog(this);
+            }
+            AntrenorleriListele();
+        }
+
+        // Seçili antrenör için kullanıcı adı / şifre oluşturma, değiştirme ve silme penceresi
+        private class HesapFormu : Form
+        {
+            private readonly int _antrenorId;
+            private int _kullaniciId = -1;
+            private TextBox txtKadi, txtSifre;
+            private CheckBox chkGoster;
+            private Label lblDurum, lblHata;
+
+            public HesapFormu(int antrenorId, string ad)
+            {
+                _antrenorId = antrenorId;
+
+                Text = "TORA GYM - Giriş Hesabı";
+                ClientSize = new Size(460, 410);
+                StartPosition = FormStartPosition.CenterParent;
+                FormBorderStyle = FormBorderStyle.FixedDialog;
+                MaximizeBox = false;
+                MinimizeBox = false;
+                BackColor = Color.FromArgb(18, 18, 18);
+
+                Controls.Add(new Label
+                {
+                    Text = "GİRİŞ HESABI",
+                    ForeColor = GymTheme.Orange,
+                    Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+                    AutoSize = false,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    Bounds = new Rectangle(0, 12, ClientSize.Width, 36)
+                });
+
+                Controls.Add(new Label
+                {
+                    Text = "Antrenör: " + ad,
+                    ForeColor = Color.White,
+                    Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                    AutoSize = false,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    Bounds = new Rectangle(20, 54, ClientSize.Width - 40, 28)
+                });
+
+                lblDurum = new Label
+                {
+                    ForeColor = Color.LightGray,
+                    Font = new Font("Segoe UI", 9.5F),
+                    AutoSize = false,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    Bounds = new Rectangle(20, 84, ClientSize.Width - 40, 44)
+                };
+                Controls.Add(lblDurum);
+
+                Controls.Add(MakeLabel("Kullanıcı adı", 32, 138));
+                txtKadi = MakeTextBox(30, 160, 400);
+                Controls.Add(txtKadi);
+
+                Controls.Add(MakeLabel("Şifre", 32, 204));
+                txtSifre = MakeTextBox(30, 226, 400);
+                txtSifre.UseSystemPasswordChar = true;
+                Controls.Add(txtSifre);
+
+                chkGoster = new CheckBox
+                {
+                    Text = "Şifreyi göster",
+                    ForeColor = Color.White,
+                    BackColor = Color.Transparent,
+                    Font = new Font("Segoe UI", 9F),
+                    AutoSize = true,
+                    Cursor = Cursors.Hand,
+                    Location = new Point(32, 264)
+                };
+                chkGoster.CheckedChanged += (s, e) => txtSifre.UseSystemPasswordChar = !chkGoster.Checked;
+                Controls.Add(chkGoster);
+
+                lblHata = new Label
+                {
+                    ForeColor = Color.IndianRed,
+                    Font = new Font("Segoe UI", 9.5F),
+                    AutoSize = false,
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    Bounds = new Rectangle(20, 292, ClientSize.Width - 40, 44)
+                };
+                Controls.Add(lblHata);
+
+                var btnKaydet = new RoundedButton { Text = "Kaydet", Bounds = new Rectangle(30, 348, 130, 44) };
+                btnKaydet.BackColor = BackColor;
+                btnKaydet.Click += (s, e) => Kaydet();
+                Controls.Add(btnKaydet);
+
+                var btnSil = new RoundedButton { Text = "Hesabı Sil", Bounds = new Rectangle(165, 348, 130, 44) };
+                btnSil.BackColor = BackColor;
+                btnSil.Click += (s, e) => HesabiSil();
+                Controls.Add(btnSil);
+
+                var btnKapat = new RoundedButton { Text = "Kapat", Bounds = new Rectangle(300, 348, 130, 44) };
+                btnKapat.BackColor = BackColor;
+                btnKapat.Click += (s, e) => Close();
+                Controls.Add(btnKapat);
+
+                MevcutHesabiYukle();
+            }
+
+            private void MevcutHesabiYukle()
+            {
+                DataTable t = Veritabani.Sorgula(
+                    @"SELECT KullaniciId, KullaniciAdi FROM Kullanicilar
+                      WHERE AntrenorId = @a AND Rol = 'Antrenor'
+                      ORDER BY KullaniciId LIMIT 1",
+                    new SQLiteParameter("@a", _antrenorId));
+
+                if (t.Rows.Count > 0)
+                {
+                    _kullaniciId = Convert.ToInt32(t.Rows[0]["KullaniciId"]);
+                    txtKadi.Text = t.Rows[0]["KullaniciAdi"].ToString();
+                    lblDurum.ForeColor = Color.LightGreen;
+                    lblDurum.Text = "Bu antrenörün giriş hesabı var." + Environment.NewLine +
+                                    "Şifreyi boş bırakırsanız şifre değişmez.";
+                }
+                else
+                {
+                    lblDurum.ForeColor = Color.LightGray;
+                    lblDurum.Text = "Bu antrenörün henüz giriş hesabı yok." + Environment.NewLine +
+                                    "Kullanıcı adı ve şifre belirleyip Kaydet'e basın.";
+                }
+            }
+
+            private void Kaydet()
+            {
+                lblHata.Text = "";
+                string kadi = txtKadi.Text.Trim();
+                string sifre = txtSifre.Text;
+
+                if (!System.Text.RegularExpressions.Regex.IsMatch(kadi, "^[A-Za-z0-9._]{3,20}$"))
+                {
+                    lblHata.Text = "Kullanıcı adı 3-20 karakter olmalı (harf, rakam, nokta ya da alt çizgi).";
+                    return;
+                }
+                if (_kullaniciId == -1 && sifre.Length < 4)
+                {
+                    lblHata.Text = "Şifre en az 4 karakter olmalı.";
+                    return;
+                }
+                if (sifre != "" && sifre.Length < 4)
+                {
+                    lblHata.Text = "Şifre en az 4 karakter olmalı.";
+                    return;
+                }
+
+                DataTable ayni = Veritabani.Sorgula(
+                    "SELECT COUNT(*) FROM Kullanicilar WHERE KullaniciAdi=@k AND KullaniciId<>@id",
+                    new SQLiteParameter("@k", kadi),
+                    new SQLiteParameter("@id", _kullaniciId));
+                if (Convert.ToInt32(ayni.Rows[0][0]) > 0)
+                {
+                    lblHata.Text = "Bu kullanıcı adı başka bir hesapta kullanılıyor.";
+                    return;
+                }
+
+                try
+                {
+                    if (_kullaniciId == -1)
+                    {
+                        Veritabani.Calistir(
+                            "INSERT INTO Kullanicilar (KullaniciAdi, SifreHash, Rol, AntrenorId) VALUES (@k, @s, 'Antrenor', @a)",
+                            new SQLiteParameter("@k", kadi),
+                            new SQLiteParameter("@s", Veritabani.Hashle(sifre)),
+                            new SQLiteParameter("@a", _antrenorId));
+                    }
+                    else if (sifre == "")
+                    {
+                        Veritabani.Calistir(
+                            "UPDATE Kullanicilar SET KullaniciAdi=@k WHERE KullaniciId=@id",
+                            new SQLiteParameter("@k", kadi),
+                            new SQLiteParameter("@id", _kullaniciId));
+                    }
+                    else
+                    {
+                        Veritabani.Calistir(
+                            "UPDATE Kullanicilar SET KullaniciAdi=@k, SifreHash=@s WHERE KullaniciId=@id",
+                            new SQLiteParameter("@k", kadi),
+                            new SQLiteParameter("@s", Veritabani.Hashle(sifre)),
+                            new SQLiteParameter("@id", _kullaniciId));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Hesap kaydedilemedi: " + ex.Message, "Hata",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                MessageBox.Show("Giriş hesabı kaydedildi." + Environment.NewLine +
+                                "Kullanıcı adı: " + kadi, "TORA GYM",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+            }
+
+            private void HesabiSil()
+            {
+                lblHata.Text = "";
+                if (_kullaniciId == -1)
+                {
+                    lblHata.Text = "Silinecek bir hesap yok.";
+                    return;
+                }
+
+                DialogResult cevap = MessageBox.Show("Bu antrenörün giriş hesabı silinsin mi?", "Hesabı sil",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (cevap != DialogResult.Yes) return;
+
+                Veritabani.Calistir("DELETE FROM Kullanicilar WHERE KullaniciId=@id",
+                    new SQLiteParameter("@id", _kullaniciId));
+                DialogResult = DialogResult.OK;
+            }
+
+            private Label MakeLabel(string text, int x, int y)
+            {
+                return new Label
+                {
+                    Text = text,
+                    ForeColor = Color.White,
+                    BackColor = Color.Transparent,
+                    Font = new Font("Segoe UI", 10F),
+                    AutoSize = true,
+                    Location = new Point(x, y)
+                };
+            }
+
+            private TextBox MakeTextBox(int x, int y, int width)
+            {
+                return new TextBox
+                {
+                    Bounds = new Rectangle(x, y, width, 30),
+                    Font = new Font("Segoe UI", 12F),
+                    BackColor = GymTheme.Dark,
+                    ForeColor = Color.White,
+                    BorderStyle = BorderStyle.FixedSingle
+                };
+            }
         }
 
         // ---------------- Üye atama ----------------

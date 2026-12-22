@@ -1,13 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
 using System.Drawing;
 using System.Globalization;
+using System.Text;
 using System.Windows.Forms;
 
 namespace otomasyon
 {
-    // Mini Shop: salon içi ürün satışı (su, protein tozu, kreatin...). Satış yapılınca stok otomatik düşer.
+    // Mini Shop: salon içi ürün satışı. Birden fazla ürün sepete eklenir, tek fişle satılır; stok otomatik düşer.
     public class FrmMiniShop : Form
     {
         private static readonly CultureInfo TR = new CultureInfo("tr-TR");
@@ -25,10 +27,20 @@ namespace otomasyon
             }
         }
 
+        private class SepetKalemi
+        {
+            public int Id;
+            public string Ad;
+            public decimal Fiyat;
+            public int Adet;
+            public decimal Tutar { get { return Fiyat * Adet; } }
+        }
+
         private ComboBox cmbUrun, cmbTur;
         private NumericUpDown nudAdet;
         private Label lblToplam, lblBilgi, lblKritik, lblGunluk;
-        private DataGridView grid;
+        private DataGridView gridSepet, gridSatis;
+        private readonly List<SepetKalemi> _sepet = new List<SepetKalemi>();
 
         public FrmMiniShop()
         {
@@ -44,12 +56,12 @@ namespace otomasyon
             BuildRightPanel();
             BuildBottomBar();
             UrunleriYukle();
+            SepetiGoster();
             BugunkuSatislariYukle();
             KritikStokGuncelle();
-            Hesapla();
         }
 
-        // ---------------- Sol panel: satış formu ----------------
+        // ---------------- Sol panel: ürün seçimi ----------------
         private void BuildLeftPanel()
         {
             var p = new Panel { Bounds = new Rectangle(20, 20, 440, 520), BackColor = Color.FromArgb(18, 18, 18) };
@@ -63,18 +75,17 @@ namespace otomasyon
                 Font = new Font("Segoe UI", 16F, FontStyle.Bold),
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleCenter,
-                Bounds = new Rectangle(0, 12, p.Width, 38)
+                Bounds = new Rectangle(0, 10, p.Width, 36)
             });
 
-            p.Controls.Add(MakeLabel("Ürün", 62));
-            cmbUrun = MakeCombo(86);
-            cmbUrun.SelectedIndexChanged += (s, e) => Hesapla();
+            p.Controls.Add(MakeLabel("Ürün", 32, 54));
+            cmbUrun = MakeCombo(30, 76, 380);
             p.Controls.Add(cmbUrun);
 
-            p.Controls.Add(MakeLabel("Adet", 130));
+            p.Controls.Add(MakeLabel("Adet", 32, 118));
             nudAdet = new NumericUpDown
             {
-                Bounds = new Rectangle(30, 154, 120, 30),
+                Bounds = new Rectangle(30, 140, 110, 30),
                 Font = new Font("Segoe UI", 12F),
                 BackColor = GymTheme.Dark,
                 ForeColor = Color.White,
@@ -83,11 +94,15 @@ namespace otomasyon
                 Value = 1,
                 BorderStyle = BorderStyle.FixedSingle
             };
-            nudAdet.ValueChanged += (s, e) => Hesapla();
             p.Controls.Add(nudAdet);
 
-            p.Controls.Add(MakeLabel("Ödeme Türü", 198));
-            cmbTur = MakeCombo(222);
+            var btnEkle = new RoundedButton { Text = "Sepete Ekle", Bounds = new Rectangle(170, 137, 240, 38) };
+            btnEkle.BackColor = p.BackColor;
+            btnEkle.Click += (s, e) => SepeteEkle();
+            p.Controls.Add(btnEkle);
+
+            p.Controls.Add(MakeLabel("Ödeme Türü", 32, 188));
+            cmbTur = MakeCombo(30, 210, 380);
             cmbTur.Items.AddRange(new object[] { "Nakit", "Kredi Kartı" });
             cmbTur.SelectedIndex = 0;
             p.Controls.Add(cmbTur);
@@ -98,7 +113,7 @@ namespace otomasyon
                 Font = new Font("Segoe UI", 22F, FontStyle.Bold),
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleCenter,
-                Bounds = new Rectangle(20, 280, 400, 55)
+                Bounds = new Rectangle(20, 268, 400, 56)
             };
             p.Controls.Add(lblToplam);
 
@@ -108,7 +123,7 @@ namespace otomasyon
                 Font = new Font("Segoe UI", 9.5F),
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleCenter,
-                Bounds = new Rectangle(20, 340, 400, 28)
+                Bounds = new Rectangle(20, 328, 400, 40)
             };
             p.Controls.Add(lblBilgi);
 
@@ -118,12 +133,12 @@ namespace otomasyon
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 AutoSize = false,
                 TextAlign = ContentAlignment.TopCenter,
-                Bounds = new Rectangle(20, 385, 400, 115)
+                Bounds = new Rectangle(20, 378, 400, 130)
             };
             p.Controls.Add(lblKritik);
         }
 
-        // ---------------- Sağ panel: bugünkü satışlar ----------------
+        // ---------------- Sağ panel: sepet ve bugünkü satışlar ----------------
         private void BuildRightPanel()
         {
             var p = new Panel { Bounds = new Rectangle(480, 20, 485, 520), BackColor = Color.FromArgb(18, 18, 18) };
@@ -132,50 +147,54 @@ namespace otomasyon
 
             p.Controls.Add(new Label
             {
-                Text = "BUGÜNKÜ SATIŞLAR",
+                Text = "SEPET",
                 ForeColor = GymTheme.Orange,
-                Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 15F, FontStyle.Bold),
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleCenter,
-                Bounds = new Rectangle(0, 12, p.Width, 38)
+                Bounds = new Rectangle(0, 8, p.Width, 32)
             });
 
-            grid = new DataGridView
+            gridSepet = MakeGrid(new Rectangle(15, 42, p.Width - 30, 190));
+            gridSepet.Columns.Add("id", "Id");
+            gridSepet.Columns.Add("urun", "Ürün");
+            gridSepet.Columns.Add("adet", "Adet");
+            gridSepet.Columns.Add("birim", "Birim");
+            gridSepet.Columns.Add("tutar", "Tutar");
+            gridSepet.Columns["id"].Visible = false;
+            gridSepet.Columns["urun"].FillWeight = 150;
+            gridSepet.Columns["adet"].FillWeight = 50;
+            p.Controls.Add(gridSepet);
+
+            p.Controls.Add(new Label
             {
-                Bounds = new Rectangle(15, 62, p.Width - 30, 395),
-                ReadOnly = true,
-                AllowUserToAddRows = false,
-                AllowUserToResizeRows = false,
-                RowHeadersVisible = false,
-                BackgroundColor = GymTheme.Dark,
-                BorderStyle = BorderStyle.None,
-                GridColor = Color.FromArgb(60, 60, 60),
-                EnableHeadersVisualStyles = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                Font = new Font("Segoe UI", 10F)
-            };
-            grid.ColumnHeadersDefaultCellStyle.BackColor = GymTheme.Black;
-            grid.ColumnHeadersDefaultCellStyle.ForeColor = GymTheme.Orange;
-            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = GymTheme.Black;
-            grid.DefaultCellStyle.BackColor = GymTheme.Dark;
-            grid.DefaultCellStyle.ForeColor = Color.White;
-            grid.DefaultCellStyle.SelectionBackColor = GymTheme.Orange;
-            grid.DefaultCellStyle.SelectionForeColor = Color.Black;
-            grid.Columns.Add("saat", "Saat");
-            grid.Columns.Add("urun", "Ürün");
-            grid.Columns.Add("adet", "Adet");
-            grid.Columns.Add("tur", "Tür");
-            grid.Columns.Add("tutar", "Tutar");
-            p.Controls.Add(grid);
+                Text = "BUGÜNKÜ SATIŞLAR",
+                ForeColor = GymTheme.Orange,
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Bounds = new Rectangle(0, 238, p.Width, 28)
+            });
+
+            gridSatis = MakeGrid(new Rectangle(15, 268, p.Width - 30, 200));
+            gridSatis.Columns.Add("fis", "Fiş");
+            gridSatis.Columns.Add("saat", "Saat");
+            gridSatis.Columns.Add("urun", "Ürün");
+            gridSatis.Columns.Add("adet", "Adet");
+            gridSatis.Columns.Add("tutar", "Tutar");
+            gridSatis.Columns["fis"].FillWeight = 40;
+            gridSatis.Columns["saat"].FillWeight = 50;
+            gridSatis.Columns["urun"].FillWeight = 130;
+            gridSatis.Columns["adet"].FillWeight = 40;
+            p.Controls.Add(gridSatis);
 
             lblGunluk = new Label
             {
                 ForeColor = Color.White,
-                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 11.5F, FontStyle.Bold),
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleRight,
-                Bounds = new Rectangle(15, 468, p.Width - 30, 36)
+                Bounds = new Rectangle(15, 474, p.Width - 30, 32)
             };
             p.Controls.Add(lblGunluk);
         }
@@ -188,32 +207,22 @@ namespace otomasyon
                 Dock = DockStyle.Bottom,
                 Height = 68,
                 BackColor = GymTheme.Black,
-                ColumnCount = 4,
+                ColumnCount = 5,
                 RowCount = 1,
                 Padding = new Padding(10)
             };
-            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
-            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
-            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
-            alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            for (int i = 0; i < 5; i++) alt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
             alt.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
             alt.Controls.Add(new Label(), 0, 0); // boşluk
-
-            var btnSat = new RoundedButton { Text = "Satışı Tamamla", Dock = DockStyle.Fill, Margin = new Padding(8, 0, 8, 0) };
-            btnSat.Click += (s, e) => SatisYap();
-            var btnTemizle = new RoundedButton { Text = "Temizle", Dock = DockStyle.Fill, Margin = new Padding(8, 0, 8, 0) };
-            btnTemizle.Click += (s, e) => Temizle();
-            var btnKapat = new RoundedButton { Text = "Kapat", Dock = DockStyle.Fill, Margin = new Padding(8, 0, 8, 0) };
-            btnKapat.Click += (s, e) => Close();
-
-            alt.Controls.Add(btnSat, 1, 0);
-            alt.Controls.Add(btnTemizle, 2, 0);
-            alt.Controls.Add(btnKapat, 3, 0);
+            alt.Controls.Add(MakeBtn("Satışı Tamamla", (s, e) => SatisYap()), 1, 0);
+            alt.Controls.Add(MakeBtn("Seçiliyi Çıkar", (s, e) => SeciliyiCikar()), 2, 0);
+            alt.Controls.Add(MakeBtn("Sepeti Boşalt", (s, e) => SepetiBosalt()), 3, 0);
+            alt.Controls.Add(MakeBtn("Kapat", (s, e) => Close()), 4, 0);
             Controls.Add(alt);
         }
 
-        // ---------------- Veri işleri ----------------
+        // ---------------- Veri ----------------
         private void UrunleriYukle()
         {
             cmbUrun.Items.Clear();
@@ -237,24 +246,24 @@ namespace otomasyon
             string bugun = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
             DataTable t = Veritabani.Sorgula(
-                @"SELECT substr(s.Tarih, 12, 5) AS Saat, u.Ad AS Urun, s.Adet AS Adet,
-                         IFNULL(s.OdemeTuru, '-') AS Tur, s.Toplam AS Tutar
+                @"SELECT IFNULL(CAST(s.FisNo AS TEXT), '-') AS Fis, substr(s.Tarih, 12, 5) AS Saat,
+                         u.Ad AS Urun, s.Adet AS Adet, s.Toplam AS Tutar
                   FROM Satislar s
                   INNER JOIN Urunler u ON u.UrunId = s.UrunId
                   WHERE substr(s.Tarih, 1, 10) = @b
                   ORDER BY s.SatisId DESC",
                 new SQLiteParameter("@b", bugun));
 
-            grid.Rows.Clear();
+            gridSatis.Rows.Clear();
             decimal toplam = 0m;
             foreach (DataRow r in t.Rows)
             {
                 decimal tutar = Convert.ToDecimal(r["Tutar"]);
                 toplam += tutar;
-                grid.Rows.Add(r["Saat"].ToString(), r["Urun"].ToString(), r["Adet"].ToString(),
-                              r["Tur"].ToString(), tutar.ToString("N2", TR) + " ₺");
+                gridSatis.Rows.Add(r["Fis"].ToString(), r["Saat"].ToString(), r["Urun"].ToString(),
+                                   r["Adet"].ToString(), tutar.ToString("N2", TR) + " ₺");
             }
-            grid.ClearSelection();
+            gridSatis.ClearSelection();
             lblGunluk.Text = "Bugünkü satış: " + toplam.ToString("N2", TR) + " ₺";
         }
 
@@ -285,26 +294,10 @@ namespace otomasyon
             lblKritik.Text = metin;
         }
 
-        // ---------------- İş mantığı ----------------
-        private void Hesapla()
+        // ---------------- Sepet ----------------
+        private void SepeteEkle()
         {
-            if (lblToplam == null || nudAdet == null || lblBilgi == null) return;
-
-            Urun u = cmbUrun.SelectedItem as Urun;
-            if (u == null)
-            {
-                lblToplam.Text = "Toplam: 0,00 ₺";
-                lblBilgi.Text = "";
-                return;
-            }
-
-            int adet = (int)nudAdet.Value;
-            lblToplam.Text = "Toplam: " + (u.Fiyat * adet).ToString("N2", TR) + " ₺";
-            lblBilgi.Text = adet > u.Stok ? "Stokta yalnızca " + u.Stok + " adet var." : "";
-        }
-
-        private void SatisYap()
-        {
+            lblBilgi.Text = "";
             Urun u = cmbUrun.SelectedItem as Urun;
             if (u == null)
             {
@@ -313,80 +306,216 @@ namespace otomasyon
             }
 
             int adet = (int)nudAdet.Value;
-            decimal toplam = u.Fiyat * adet;
-            string tur = cmbTur.SelectedItem.ToString();
+            SepetKalemi mevcut = _sepet.Find(k => k.Id == u.Id);
+            int sepetteki = mevcut == null ? 0 : mevcut.Adet;
 
-            try
+            if (sepetteki + adet > u.Stok)
             {
-                // Stok yeterliyse düşer; yetmiyorsa hiçbir satır etkilenmez.
-                int etkilenen = Veritabani.Calistir(
-                    "UPDATE Urunler SET Stok = Stok - @a WHERE UrunId = @id AND Stok >= @a",
-                    new SQLiteParameter("@a", adet),
-                    new SQLiteParameter("@id", u.Id));
-
-                if (etkilenen != 1)
-                {
-                    lblBilgi.Text = "Stok yetersiz, satış yapılamadı.";
-                    UrunleriYukle();
-                    KritikStokGuncelle();
-                    return;
-                }
-
-                string simdi = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-                Veritabani.Calistir(
-                    "INSERT INTO Satislar (UrunId, Adet, BirimFiyat, Toplam, OdemeTuru, Tarih) " +
-                    "VALUES (@u, @a, @b, @t, @tur, @z)",
-                    new SQLiteParameter("@u", u.Id),
-                    new SQLiteParameter("@a", adet),
-                    new SQLiteParameter("@b", (double)u.Fiyat),
-                    new SQLiteParameter("@t", (double)toplam),
-                    new SQLiteParameter("@tur", tur),
-                    new SQLiteParameter("@z", simdi));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Satış kaydedilemedi: " + ex.Message, "Hata",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblBilgi.Text = "Stokta yalnızca " + u.Stok + " adet var (sepette " + sepetteki + ").";
                 return;
             }
 
-            MessageBox.Show(
-                adet + " adet " + u.Ad + " satıldı: " + toplam.ToString("N2", TR) + " ₺",
-                "Satış Tamamlandı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (mevcut == null)
+            {
+                _sepet.Add(new SepetKalemi { Id = u.Id, Ad = u.Ad, Fiyat = u.Fiyat, Adet = adet });
+            }
+            else
+            {
+                mevcut.Adet += adet;
+            }
 
-            Temizle();
-            UrunleriYukle();
-            BugunkuSatislariYukle();
-            KritikStokGuncelle();
-            Hesapla();
-        }
-
-        private void Temizle()
-        {
             cmbUrun.SelectedIndex = -1;
             nudAdet.Value = 1;
-            cmbTur.SelectedIndex = 0;
+            SepetiGoster();
+        }
+
+        private void SepetiGoster()
+        {
+            gridSepet.Rows.Clear();
+            decimal toplam = 0m;
+            foreach (SepetKalemi k in _sepet)
+            {
+                gridSepet.Rows.Add(k.Id.ToString(), k.Ad, k.Adet.ToString(),
+                                   k.Fiyat.ToString("N2", TR) + " ₺", k.Tutar.ToString("N2", TR) + " ₺");
+                toplam += k.Tutar;
+            }
+            gridSepet.ClearSelection();
+            lblToplam.Text = "Toplam: " + toplam.ToString("N2", TR) + " ₺";
+        }
+
+        private void SeciliyiCikar()
+        {
             lblBilgi.Text = "";
-            Hesapla();
+            if (gridSepet.SelectedRows.Count == 0)
+            {
+                lblBilgi.Text = "Önce sepetten bir ürün seçin.";
+                return;
+            }
+
+            int id = Convert.ToInt32(gridSepet.SelectedRows[0].Cells["id"].Value);
+            _sepet.RemoveAll(k => k.Id == id);
+            SepetiGoster();
+        }
+
+        private void SepetiBosalt()
+        {
+            lblBilgi.Text = "";
+            _sepet.Clear();
+            cmbUrun.SelectedIndex = -1;
+            nudAdet.Value = 1;
+            SepetiGoster();
+        }
+
+        // ---------------- Satış (tek fiş, tek işlemde) ----------------
+        private void SatisYap()
+        {
+            lblBilgi.Text = "";
+            if (_sepet.Count == 0)
+            {
+                lblBilgi.Text = "Sepet boş. Önce ürün ekleyin.";
+                return;
+            }
+
+            string tur = cmbTur.SelectedItem.ToString();
+            string simdi = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            decimal genelToplam = 0m;
+            int fisNo;
+
+            try
+            {
+                using (SQLiteConnection baglanti = Veritabani.BaglantiAc())
+                using (SQLiteTransaction islem = baglanti.BeginTransaction())
+                {
+                    try
+                    {
+                        using (var no = new SQLiteCommand(
+                            "SELECT IFNULL(MAX(FisNo), 0) + 1 FROM Satislar", baglanti, islem))
+                        {
+                            fisNo = Convert.ToInt32(no.ExecuteScalar());
+                        }
+
+                        foreach (SepetKalemi k in _sepet)
+                        {
+                            // Stok yeterliyse düşer; yetmiyorsa tüm satış geri alınır.
+                            using (var guncelle = new SQLiteCommand(
+                                "UPDATE Urunler SET Stok = Stok - @a WHERE UrunId = @id AND Stok >= @a",
+                                baglanti, islem))
+                            {
+                                guncelle.Parameters.Add(new SQLiteParameter("@a", k.Adet));
+                                guncelle.Parameters.Add(new SQLiteParameter("@id", k.Id));
+                                if (guncelle.ExecuteNonQuery() != 1)
+                                {
+                                    throw new InvalidOperationException(k.Ad + " için stok yetersiz.");
+                                }
+                            }
+
+                            using (var ekle = new SQLiteCommand(
+                                "INSERT INTO Satislar (UrunId, Adet, BirimFiyat, Toplam, OdemeTuru, Tarih, FisNo) " +
+                                "VALUES (@u, @a, @b, @t, @tur, @z, @f)", baglanti, islem))
+                            {
+                                ekle.Parameters.Add(new SQLiteParameter("@u", k.Id));
+                                ekle.Parameters.Add(new SQLiteParameter("@a", k.Adet));
+                                ekle.Parameters.Add(new SQLiteParameter("@b", (double)k.Fiyat));
+                                ekle.Parameters.Add(new SQLiteParameter("@t", (double)k.Tutar));
+                                ekle.Parameters.Add(new SQLiteParameter("@tur", tur));
+                                ekle.Parameters.Add(new SQLiteParameter("@z", simdi));
+                                ekle.Parameters.Add(new SQLiteParameter("@f", fisNo));
+                                ekle.ExecuteNonQuery();
+                            }
+                            genelToplam += k.Tutar;
+                        }
+
+                        islem.Commit();
+                    }
+                    catch
+                    {
+                        islem.Rollback();
+                        throw;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Satış tamamlanamadı: " + ex.Message, "TORA GYM",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                UrunleriYukle();
+                KritikStokGuncelle();
+                return;
+            }
+
+            var fis = new StringBuilder();
+            fis.AppendLine("Fiş No: " + fisNo);
+            foreach (SepetKalemi k in _sepet)
+            {
+                fis.AppendLine(k.Adet + " x " + k.Ad + "   " + k.Tutar.ToString("N2", TR) + " ₺");
+            }
+            fis.AppendLine();
+            fis.AppendLine("Toplam: " + genelToplam.ToString("N2", TR) + " ₺  (" + tur + ")");
+
+            MessageBox.Show(fis.ToString(), "Satış Tamamlandı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            _sepet.Clear();
+            cmbTur.SelectedIndex = 0;
+            UrunleriYukle();
+            SepetiGoster();
+            BugunkuSatislariYukle();
+            KritikStokGuncelle();
         }
 
         // ---------------- Yardımcılar ----------------
-        private Label MakeLabel(string text, int y)
+        private DataGridView MakeGrid(Rectangle sinir)
+        {
+            var g = new DataGridView
+            {
+                Bounds = sinir,
+                ReadOnly = true,
+                AllowUserToAddRows = false,
+                AllowUserToResizeRows = false,
+                RowHeadersVisible = false,
+                MultiSelect = false,
+                BackgroundColor = GymTheme.Dark,
+                BorderStyle = BorderStyle.None,
+                GridColor = Color.FromArgb(60, 60, 60),
+                EnableHeadersVisualStyles = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                Font = new Font("Segoe UI", 10F)
+            };
+            g.ColumnHeadersDefaultCellStyle.BackColor = GymTheme.Black;
+            g.ColumnHeadersDefaultCellStyle.ForeColor = GymTheme.Orange;
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = GymTheme.Black;
+            g.DefaultCellStyle.BackColor = GymTheme.Dark;
+            g.DefaultCellStyle.ForeColor = Color.White;
+            g.DefaultCellStyle.SelectionBackColor = GymTheme.Orange;
+            g.DefaultCellStyle.SelectionForeColor = Color.Black;
+            return g;
+        }
+
+        private RoundedButton MakeBtn(string text, EventHandler onClick)
+        {
+            var b = new RoundedButton { Text = text, Dock = DockStyle.Fill, Margin = new Padding(8, 0, 8, 0) };
+            b.Click += onClick;
+            return b;
+        }
+
+        private Label MakeLabel(string text, int x, int y)
         {
             return new Label
             {
                 Text = text,
                 ForeColor = Color.White,
+                BackColor = Color.Transparent,
                 Font = new Font("Segoe UI", 10F),
-                Bounds = new Rectangle(32, y, 300, 22)
+                AutoSize = true,
+                Location = new Point(x, y)
             };
         }
 
-        private ComboBox MakeCombo(int y)
+        private ComboBox MakeCombo(int x, int y, int width)
         {
             return new ComboBox
             {
-                Bounds = new Rectangle(30, y, 380, 30),
+                Bounds = new Rectangle(x, y, width, 30),
                 Font = new Font("Segoe UI", 12F),
                 BackColor = GymTheme.Dark,
                 ForeColor = Color.White,

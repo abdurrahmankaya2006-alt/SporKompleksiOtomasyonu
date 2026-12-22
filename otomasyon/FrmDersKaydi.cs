@@ -252,7 +252,10 @@ namespace otomasyon
                 @"SELECT d.DersId, d.Ad, d.Gun, d.Saat, d.Kontenjan, IFNULL(a.AdSoyad, '-') AS Antrenor
                   FROM Dersler d
                   LEFT JOIN Antrenorler a ON a.AntrenorId = d.AntrenorId
-                  ORDER BY d.Ad, d.Gun, d.Saat");
+                  WHERE (@rol <> 'Antrenor' OR d.AntrenorId = @ant)
+                  ORDER BY d.Ad, d.Gun, d.Saat",
+                new SQLiteParameter("@rol", Oturum.Rol ?? ""),
+                new SQLiteParameter("@ant", Oturum.AntrenorId));
 
             foreach (DataRow r in t.Rows)
             {
@@ -352,13 +355,13 @@ namespace otomasyon
             if (int.TryParse(giris, out no))
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE UyeId=@id",
+                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE UyeId=@id" + Oturum.UyeFiltre("Uyeler"),
                     new SQLiteParameter("@id", no));
             }
             else
             {
                 bulunan = Veritabani.Sorgula(
-                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE AdSoyad LIKE @ad ORDER BY AdSoyad",
+                    "SELECT UyeId, AdSoyad FROM Uyeler WHERE AdSoyad LIKE @ad" + Oturum.UyeFiltre("Uyeler") + " ORDER BY AdSoyad",
                     new SQLiteParameter("@ad", "%" + giris + "%"));
             }
 

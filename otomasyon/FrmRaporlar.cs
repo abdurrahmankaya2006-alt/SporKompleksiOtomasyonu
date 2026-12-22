@@ -302,16 +302,25 @@ namespace otomasyon
                         ozet = t.Rows.Count + " üyenin üyeliği " + gun + " gün içinde bitiyor.";
                         break;
 
-                    case 2: // Devam Raporu
+                    case 2: // Devam Raporu: aynı gün birden çok giriş tek gün sayılır, çıkış yapılanların süresi toplanır
                         t = Veritabani.Sorgula(
-                            @"SELECT u.UyeId AS ""Üye No"", u.AdSoyad AS ""Ad Soyad"",
-                                     COUNT(*) AS ""Giriş Sayısı"",
-                                     strftime('%d.%m.%Y %H:%M', MAX(y.GirisZamani)) AS ""Son Giriş""
-                              FROM Yoklamalar y
-                              INNER JOIN Uyeler u ON u.UyeId = y.UyeId
-                              WHERE substr(y.GirisZamani, 1, 10) BETWEEN @bas AND @bit
-                              GROUP BY u.UyeId, u.AdSoyad
-                              ORDER BY COUNT(*) DESC, u.AdSoyad",
+                            @"SELECT ""Üye No"", ""Ad Soyad"", ""Devam (Gün)"", ""Giriş Sayısı"",
+                                     (""Dk"" / 60) || ' sa ' || (""Dk"" % 60) || ' dk' AS ""Toplam Süre"",
+                                     ""Son Giriş""
+                              FROM (
+                                  SELECT u.UyeId AS ""Üye No"", u.AdSoyad AS ""Ad Soyad"",
+                                         COUNT(DISTINCT substr(y.GirisZamani, 1, 10)) AS ""Devam (Gün)"",
+                                         COUNT(*) AS ""Giriş Sayısı"",
+                                         CAST(ROUND(SUM(CASE WHEN y.CikisZamani IS NOT NULL
+                                              THEN (julianday(y.CikisZamani) - julianday(y.GirisZamani)) * 1440
+                                              ELSE 0 END)) AS INTEGER) AS ""Dk"",
+                                         strftime('%d.%m.%Y %H:%M', MAX(y.GirisZamani)) AS ""Son Giriş""
+                                  FROM Yoklamalar y
+                                  INNER JOIN Uyeler u ON u.UyeId = y.UyeId
+                                  WHERE substr(y.GirisZamani, 1, 10) BETWEEN @bas AND @bit
+                                  GROUP BY u.UyeId, u.AdSoyad
+                              )
+                              ORDER BY ""Devam (Gün)"" DESC, ""Giriş Sayısı"" DESC, ""Ad Soyad""",
                             new SQLiteParameter("@bas", bas),
                             new SQLiteParameter("@bit", bit));
                         ozet = "Toplam " + Topla(t, "Giriş Sayısı").ToString("N0", TR) + " giriş, " +
